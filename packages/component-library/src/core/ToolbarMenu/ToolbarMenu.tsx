@@ -5,6 +5,7 @@ import { useTheme, styled } from '@mui/material/styles';
 import composeRefs from '@seznam/compose-react-refs';
 import { DrawerNavGroup, NavItem } from '../Drawer';
 import Menu, { MenuProps as standardMenuProps } from '@mui/material/Menu';
+import { mergeSlotProps } from '@mui/material/utils';
 import { Box, unstable_composeClasses as composeClasses } from '@mui/material';
 import Typography, { TypographyProps } from '@mui/material/Typography';
 import toolbarMenuClasses, {
@@ -179,7 +180,10 @@ const ToolbarMenuRenderer: React.ForwardRefRenderFunction<unknown, ToolbarMenuPr
                     open={Boolean(anchorEl)}
                     onClose={(): void => closeMenu()}
                     {...MenuProps}
-                    MenuListProps={{ style: { padding: 0 } }}
+                    slotProps={{
+                        ...MenuProps.slotProps,
+                        list: mergeSlotProps(MenuProps.slotProps?.list, { style: { padding: 0 } }),
+                    }}
                 >
                     {!menu &&
                         menuGroups.map((group: ToolbarMenuCompGroup, index: number) => (
