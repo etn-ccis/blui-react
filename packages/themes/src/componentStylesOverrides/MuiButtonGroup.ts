@@ -17,6 +17,7 @@ export default {
                 borderRightColor: 'transparent',
             },
             '&.MuiButtonGroup-contained.MuiButtonGroup-horizontal > .MuiButtonGroup-grouped:not(:last-of-type)': {
+                borderRightWidth: '1px',
                 borderRightColor: theme.vars.palette.divider,
             },
             '&.MuiButtonGroup-text.MuiButtonGroup-colorPrimary > .MuiButtonGroup-grouped:not(:last-child).Mui-disabled':

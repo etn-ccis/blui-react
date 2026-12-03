@@ -3,7 +3,7 @@ import { MaterialReactTable, useMaterialReactTable } from 'material-react-table'
 import { alpha, Box, Button, IconButton, Tooltip } from '@mui/material';
 import * as BLUIColors from '@brightlayer-ui/colors';
 import EditIcon from '@mui/icons-material/Edit';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import AddIcon from '@mui/icons-material/Add';
 import { DataTableProps, DataTableData } from './types';
@@ -408,7 +408,7 @@ export const DataTable = (<TData extends DataTableData>(props: DataTableProps<TD
                                       },
                                   })}
                               >
-                                  <DeleteOutlineIcon fontSize="small" />
+                                  <DeleteOutlineIcon data-testid="DeleteOutlineIcon" fontSize="small" />
                               </IconButton>
                           </Tooltip>
                       )}
