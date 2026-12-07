@@ -2,10 +2,9 @@ import React, { useCallback, useEffect, useRef, useState, forwardRef } from 'rea
 import { ArrowDropDown } from '@mui/icons-material';
 import { cx } from '@emotion/css';
 import { useTheme, styled } from '@mui/material/styles';
-import composeRefs from '@seznam/compose-react-refs';
+import { mergeSlotProps, useForkRef } from '@mui/material/utils';
 import { DrawerNavGroup, NavItem } from '../Drawer';
 import Menu, { MenuProps as standardMenuProps } from '@mui/material/Menu';
-import { mergeSlotProps } from '@mui/material/utils';
 import { Box, unstable_composeClasses as composeClasses } from '@mui/material';
 import Typography, { TypographyProps } from '@mui/material/Typography';
 import toolbarMenuClasses, {
@@ -128,6 +127,7 @@ const ToolbarMenuRenderer: React.ForwardRefRenderFunction<unknown, ToolbarMenuPr
     const generatedClasses = useUtilityClasses(props);
     const [anchorEl, setAnchorEl] = useState(null);
     const anchor = useRef(null);
+    const handleRef = useForkRef(ref, anchor);
 
     const closeMenu = useCallback(() => {
         if (onClose) {
@@ -208,7 +208,7 @@ const ToolbarMenuRenderer: React.ForwardRefRenderFunction<unknown, ToolbarMenuPr
     return (
         <>
             <Root
-                ref={composeRefs(ref, anchor)}
+                ref={handleRef}
                 aria-haspopup="true"
                 {...otherTypographyProps}
                 className={cx(
