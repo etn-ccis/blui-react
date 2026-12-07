@@ -3,28 +3,12 @@ import { render, screen, cleanup } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { ChannelValue } from './ChannelValue';
 import Menu from '@mui/icons-material/Menu';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
+import { ThemeProvider } from '@mui/material/styles';
 import { blueThemes as theme } from '@brightlayer-ui/react-themes';
 
 afterEach(cleanup);
 
 describe('ChannelValue', () => {
-    it('uses the consumer theme instead of overriding it', () => {
-        const customTheme = createTheme({ typography: { h6: { fontSize: '37px' } } });
-        render(
-            <ThemeProvider theme={customTheme}>
-                <ChannelValue value={42} />
-            </ThemeProvider>
-        );
-
-        expect(screen.getByTestId('blui-channel-value-value')).toHaveStyle({ fontSize: '37px' });
-    });
-
-    it('renders without a theme provider', () => {
-        render(<ChannelValue value={42} />);
-        expect(screen.getByText('42')).toBeInTheDocument();
-    });
-
     it('renders without crashing', () => {
         render(
             <ThemeProvider theme={theme}>

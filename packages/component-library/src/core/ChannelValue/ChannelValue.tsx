@@ -7,10 +7,9 @@ import channelValueClasses, {
     ChannelValueClassKey,
     getChannelValueUtilityClass,
 } from './ChannelValueClasses';
-import { unstable_composeClasses as composeClasses } from '@mui/material';
+import { unstable_composeClasses as composeClasses, ThemeProvider } from '@mui/material';
 import Box, { BoxProps } from '@mui/material/Box';
-// Load palette type augmentation without bundling a second theme.
-import type {} from '@brightlayer-ui/react-themes';
+import { blueThemes as theme } from '@brightlayer-ui/react-themes';
 
 const useUtilityClasses = (ownerState: ChannelValueProps): Record<ChannelValueClassKey, string> => {
     const { classes } = ownerState;
@@ -153,32 +152,34 @@ const ChannelValueRender: React.ForwardRefRenderFunction<unknown, ChannelValuePr
     );
 
     return (
-        <Root
-            as="span"
-            ref={ref}
-            className={cx(generatedClasses.root, userClassName)}
-            data-testid={'blui-channel-value-root-test'}
-            fontSize={fontSize}
-            color={color}
-            {...otherProps}
-        >
-            {icon && (
-                <IconSpan className={generatedClasses.icon} data-testid={'blui-channel-value-icon'}>
-                    {changeIconDisplay(icon)}
-                </IconSpan>
-            )}
-            {prefix && getUnitElement()}
-            <Value
-                variant={'h6'}
-                color={'inherit'}
-                className={cx(generatedClasses.text, generatedClasses.value)}
-                data-testid={'blui-channel-value-value'}
-                isPrefix={applyPrefix()}
+        <ThemeProvider theme={theme}>
+            <Root
+                as="span"
+                ref={ref}
+                className={cx(generatedClasses.root, userClassName)}
+                data-testid={'blui-channel-value-root-test'}
+                fontSize={fontSize}
+                color={color}
+                {...otherProps}
             >
-                {value}
-            </Value>
-            {!prefix && getUnitElement()}
-        </Root>
+                {icon && (
+                    <IconSpan className={generatedClasses.icon} data-testid={'blui-channel-value-icon'}>
+                        {changeIconDisplay(icon)}
+                    </IconSpan>
+                )}
+                {prefix && getUnitElement()}
+                <Value
+                    variant={'h6'}
+                    color={'inherit'}
+                    className={cx(generatedClasses.text, generatedClasses.value)}
+                    data-testid={'blui-channel-value-value'}
+                    isPrefix={applyPrefix()}
+                >
+                    {value}
+                </Value>
+                {!prefix && getUnitElement()}
+            </Root>
+        </ThemeProvider>
     );
 };
 /**
