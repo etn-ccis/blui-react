@@ -301,7 +301,7 @@ const InfoListItemRender: React.ForwardRefRenderFunction<unknown, InfoListItemPr
                     secondary: {
                         variant: 'subtitle2',
                         color: 'textPrimary',
-                        component: 'div',
+                        component: 'h6',
                     },
                 }}
             />
