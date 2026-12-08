@@ -1,6 +1,5 @@
 import { createTheme } from '@mui/material';
 import type {} from '@mui/material/themeCssVarsAugmentation';
-import type {} from '@mui/x-date-pickers/themeAugmentation';
 import { typography, createSimpleLightPalette as createSimplePalette, createSimpleDarkPalette } from './shared';
 import * as BLUIColors from '@brightlayer-ui/colors';
 import Color from 'color';

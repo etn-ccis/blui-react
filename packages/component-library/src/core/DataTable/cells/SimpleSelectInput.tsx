@@ -85,10 +85,10 @@ export const SimpleSelectInput = ({
         setOpen(false);
     };
 
-    const selectedOption = options.find((opt) => opt.value === value);
+    const selectedOption = options.find((opt) => opt.value === value) ?? null;
 
     const autocomplete = (
-        <Autocomplete
+        <Autocomplete<DataTableSelectOption, false, boolean>
             value={selectedOption}
             onChange={handleChange}
             onBlur={onBlur}
