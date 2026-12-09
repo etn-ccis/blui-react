@@ -25,7 +25,7 @@ const useUtilityClasses = (ownerState: { classes?: GaugeChartClasses }): Record<
         belowValue: ['belowValue'],
         scaleLabel: ['scaleLabel'],
     };
-    return composeClasses(slots, (slot) => generateUtilityClass('BluiGaugeChart', slot), classes);
+    return composeClasses(slots, (slot: any) => generateUtilityClass('BluiGaugeChart', slot), classes);
 };
 
 const GaugeChart = React.forwardRef<HTMLDivElement, GaugeChartProps>((props, ref) => {

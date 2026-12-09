@@ -68,7 +68,9 @@ const uniqueInOrder = (data: Array<Record<string, string | number>>, key: string
  * Built on ECharts; the color scale and legend logic live in `../shared/heatmap`
  * so they can be reused by the upcoming Calendar Heatmap.
  */
-export const BarColumnHeatmapChart = React.forwardRef<HTMLDivElement, BarColumnHeatmapChartProps>((props, ref) => {
+export const BarColumnHeatmapChart: React.ForwardRefExoticComponent<
+    React.PropsWithoutRef<BarColumnHeatmapChartProps> & React.RefAttributes<HTMLDivElement>
+> = React.forwardRef<HTMLDivElement, BarColumnHeatmapChartProps>((props, ref) => {
     const {
         data,
         xAxisLabels,
