@@ -3,12 +3,40 @@ import { render, screen, cleanup } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { ChannelValue } from './ChannelValue';
 import Menu from '@mui/icons-material/Menu';
-import { ThemeProvider } from '@mui/material/styles';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { blueThemes as theme } from '@brightlayer-ui/react-themes';
 
 afterEach(cleanup);
 
 describe('ChannelValue', () => {
+    it('renders without a theme provider', () => {
+        render(<ChannelValue value={123} units={'Hz'} />);
+        expect(screen.getByText('123')).toBeTruthy();
+        expect(screen.getByText('Hz')).toBeTruthy();
+    });
+
+    it('consumes the parent theme for typography and responsive sx', () => {
+        const parentTheme = createTheme({
+            typography: { h6: { fontFamily: 'ChannelValueParentFont' } },
+            breakpoints: { values: { xs: 0, sm: 640, md: 960, lg: 1280, xl: 1600 } },
+        });
+
+        render(
+            <ThemeProvider theme={parentTheme}>
+                <ChannelValue value={123} units={'Hz'} sx={{ mx: { sm: 2 } }} />
+            </ThemeProvider>
+        );
+
+        const css = Array.from(document.styleSheets)
+            .flatMap((sheet) => Array.from(sheet.cssRules).map((rule) => rule.cssText))
+            .join('\n');
+
+        expect(css).toContain('ChannelValueParentFont');
+        expect(css).toContain('@media (min-width:640px)');
+        expect(screen.getByText('123')).toBeTruthy();
+        expect(screen.getByText('Hz')).toBeTruthy();
+    });
+
     it('renders without crashing', () => {
         render(
             <ThemeProvider theme={theme}>

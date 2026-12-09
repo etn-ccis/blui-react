@@ -31,8 +31,8 @@ const SelectSearchPaper = (props: React.ComponentProps<typeof Paper>): React.Rea
                                 </InputAdornment>
                             ),
                         },
+                        htmlInput: { 'aria-label': 'Search options' },
                     }}
-                    inputProps={{ 'aria-label': 'Search options' }}
                 />
             </Box>
             {props.children}
@@ -85,10 +85,10 @@ export const SimpleSelectInput = ({
         setOpen(false);
     };
 
-    const selectedOption = options.find((opt) => opt.value === value) || null;
+    const selectedOption = options.find((opt) => opt.value === value) ?? null;
 
     const autocomplete = (
-        <Autocomplete
+        <Autocomplete<DataTableSelectOption, false, boolean>
             value={selectedOption}
             onChange={handleChange}
             onBlur={onBlur}
@@ -109,7 +109,7 @@ export const SimpleSelectInput = ({
             options={filteredOptions}
             getOptionLabel={(option) => option.label}
             isOptionEqualToValue={(option, val) => option.value === val.value}
-            PaperComponent={SelectSearchPaper}
+            slots={{ paper: SelectSearchPaper }}
             renderOption={(props, option, state): React.ReactElement => {
                 const { key, ...optionProps } = props;
                 return (
@@ -145,7 +145,10 @@ export const SimpleSelectInput = ({
                     {...params}
                     variant="standard"
                     error={hasError}
-                    inputProps={{ ...params.inputProps, readOnly: true }}
+                    slotProps={{
+                        ...params.slotProps,
+                        htmlInput: { ...params.slotProps.htmlInput, readOnly: true },
+                    }}
                     sx={{
                         '& .MuiInput-root': {
                             '&:before': { display: 'none' },

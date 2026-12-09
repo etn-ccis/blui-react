@@ -3,6 +3,7 @@ import { useTheme, styled } from '@mui/material/styles';
 import React, { useCallback, useState, useEffect, forwardRef } from 'react';
 import Drawer, { DrawerProps } from '@mui/material/Drawer';
 import Menu, { MenuProps as standardMenuProps } from '@mui/material/Menu';
+import { mergeSlotProps } from '@mui/material/utils';
 import { cx } from '@emotion/css';
 import { DrawerHeader, DrawerNavGroup, NavItem } from '../Drawer';
 import Box, { BoxProps } from '@mui/material/Box';
@@ -290,8 +291,11 @@ const UserMenuRender: React.ForwardRefRenderFunction<unknown, UserMenuProps> = (
                 open={Boolean(anchorEl)}
                 anchorEl={anchorEl}
                 onClose={closeMenu}
-                MenuListProps={{ style: { padding: 0 }, ...MenuProps.MenuListProps }}
                 {...MenuProps}
+                slotProps={{
+                    ...MenuProps.slotProps,
+                    list: mergeSlotProps(MenuProps.slotProps?.list, { style: { padding: 0 } }),
+                }}
             >
                 {printMenu()}
             </Menu>

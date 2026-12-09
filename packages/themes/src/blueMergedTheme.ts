@@ -41,6 +41,7 @@ import MuiInputBase from './componentStylesOverrides/MuiInputBase';
 import MuiInput from './componentStylesOverrides/MuiInput';
 import MuiFilledInput from './componentStylesOverrides/MuiFilledInput';
 import MuiOutlinedInput from './componentStylesOverrides/MuiOutlinedInput';
+import MuiPickersOutlinedInput from './componentStylesOverrides/MuiPickersOutlinedInput';
 import MuiFormLabel from './componentStylesOverrides/MuiFormLabel';
 import MuiFormHelperText from './componentStylesOverrides/MuiFormHelperText';
 import MuiToggleButtonGroup from './componentStylesOverrides/MuiToggleButtonGroup';
@@ -223,6 +224,7 @@ export const blueThemes = createTheme({
         MuiInput: MuiInput,
         MuiFilledInput: MuiFilledInput,
         MuiOutlinedInput: MuiOutlinedInput,
+        MuiPickersOutlinedInput: MuiPickersOutlinedInput,
         MuiFormLabel: MuiFormLabel,
         MuiFormHelperText: MuiFormHelperText,
         MuiToggleButtonGroup: MuiToggleButtonGroup,

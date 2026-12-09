@@ -28,6 +28,19 @@ describe('ToolbarMenu', () => {
         expect(screen.getByText('Subtitle')).toBeInTheDocument();
     });
 
+    it('forwards the root ref and still opens the menu', async () => {
+        const ref = React.createRef<HTMLElement>();
+        render(
+            <ThemeProvider theme={theme}>
+                <ToolbarMenu ref={ref} label="Ref test" menuGroups={[{ items: [{ title: 'Ref item' }] }]} />
+            </ThemeProvider>
+        );
+
+        expect(ref.current).toBe(screen.getByTestId('blui-menu-root'));
+        fireEvent.click(ref.current!);
+        expect(await screen.findByText('Ref item')).toBeInTheDocument();
+    });
+
     it('renders label with icon', () => {
         render(
             <ThemeProvider theme={theme}>
