@@ -39,7 +39,7 @@ export type ListItemTagProps = TypographyProps & {
 // @noflip is used to stop certain styles from flipping when the language direction is toggled.
 
 const Root = styled(Typography, {
-    shouldForwardProp: (prop) => prop !== 'fontColor',
+    shouldForwardProp: (prop) => prop !== 'fontColor' && prop !== 'backgroundColor',
 })<Pick<ListItemTagProps, 'backgroundColor' | 'fontColor' | 'onClick' | 'variant'>>(({
     backgroundColor,
     fontColor,
@@ -87,7 +87,6 @@ const ListItemTagRender: React.ForwardRefRenderFunction<unknown, ListItemTagProp
 ) => {
     const {
         classes: userClasses = {},
-        display = 'inline',
         noWrap = true,
         label,
         variant,
@@ -104,7 +103,6 @@ const ListItemTagRender: React.ForwardRefRenderFunction<unknown, ListItemTagProp
             classes={{ root: rootUserClass, ...otherUserClasses }}
             data-testid={'blui-list-item-tag'}
             noWrap={noWrap}
-            display={display}
             {...otherTypographyProps}
         >
             {label}

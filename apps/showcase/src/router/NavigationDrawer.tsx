@@ -72,11 +72,10 @@ export const NavigationDrawer: React.FC = () => {
         <Drawer
             open={open}
             width={332}
-            ModalProps={{
-                //@ts-ignore
-                onBackdropClick: (): void => {
+            onClose={(_event, reason): void => {
+                if (reason === 'backdropClick') {
                     dispatch({ type: 'CLOSE_DRAWER' });
-                },
+                }
             }}
             activeItem={activeRoute}
             activeItemBackgroundShape={'round'}
