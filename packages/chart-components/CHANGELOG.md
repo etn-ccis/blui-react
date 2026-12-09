@@ -34,7 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Initial release of `@blui-community/bl-charts-components`.
+- Initial release of `@brightlayer-ui/chart-components`.
 - Chart components built on Recharts and Material UI (MUI):
     - `BarChart` — vertical, horizontal, stacked, and paired bar charts.
     - `LineChart` — line charts with reference lines and thresholds.

@@ -54,6 +54,7 @@
         "jest-environment-jsdom": "^30.4.1",
         "prettier": "^3.8.4",
         "react": "19.2.7",
+        "react-dom": "19.2.7",
         "react-echarts-library": "^1.4.0",
         "recharts": "^3.8.1",
         "ts-jest": "^29.4.11",

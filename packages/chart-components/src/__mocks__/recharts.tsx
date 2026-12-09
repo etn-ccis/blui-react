@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { JSX } from 'react';
 
 // Manual mock for recharts used in tests.
 // ResponsiveContainer in jsdom never fires ResizeObserver, so children
