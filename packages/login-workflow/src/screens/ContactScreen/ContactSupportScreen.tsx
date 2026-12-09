@@ -1,5 +1,5 @@
 import React, { JSX } from 'react';
-import ChatBubbleOutline from '@mui/icons-material/ChatBubbleOutline';
+import ChatBubbleOutline from '@mui/icons-material/ChatBubbleOutlineOutlined';
 import { ContactSupportScreenBase } from './ContactSupportScreenBase';
 import { ContactSupportScreenProps } from './types';
 import { useAuthContext } from '../../contexts';
