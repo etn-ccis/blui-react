@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { JSX, useEffect, useRef, useState } from 'react';
 import { useTheme } from '@mui/material';
 import { CustomRefLabelProps } from './types';
 

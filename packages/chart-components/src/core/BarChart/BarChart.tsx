@@ -1,4 +1,4 @@
-import React, { useState, forwardRef, useRef } from 'react';
+import React, { useState, forwardRef, useRef, JSX } from 'react';
 import { EmptyState } from '@brightlayer-ui/react-components';
 import { Box, useTheme, unstable_composeClasses as composeClasses, useColorScheme } from '@mui/material';
 import {

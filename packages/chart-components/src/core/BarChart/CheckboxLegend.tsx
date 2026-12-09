@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { JSX } from 'react';
 import { Box, Checkbox, Typography } from '@mui/material';
 import { BarChartClassKey } from './BarChartClasses';
 import { CheckboxLegendProps } from './types';

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { JSX } from 'react';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 

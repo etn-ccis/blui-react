@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { JSX } from 'react';
 import { Box, SxProps, Theme } from '@mui/material';
 import { ChannelValue } from '@brightlayer-ui/react-components';
 import { chartMotion, chartUILight, dataVisLightPalette } from '../../tokens';

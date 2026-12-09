@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { JSX } from 'react';
 import { useTheme, Box, Typography } from '@mui/material';
 import { useColorScheme } from '@mui/material/styles';
 import { ChannelValue } from '@brightlayer-ui/react-components';

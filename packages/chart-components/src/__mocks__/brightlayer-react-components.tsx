@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { JSX } from 'react';
 
 // Manual mock for @brightlayer-ui/react-components — the package is a peer
 // dependency that is not installed in this workspace, so tests map its imports

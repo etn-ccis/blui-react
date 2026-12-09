@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { JSX } from 'react';
 import { LineBarComposedChartClassKey } from './LineBarComposedChartClasses';
 import { Box, Typography } from '@mui/material';
 import { LegendPayloadItem } from './types';

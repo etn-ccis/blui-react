@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { Fragment, JSX, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Box, useTheme, unstable_composeClasses as composeClasses } from '@mui/material';
 import { useColorScheme } from '@mui/material/styles';
 import {

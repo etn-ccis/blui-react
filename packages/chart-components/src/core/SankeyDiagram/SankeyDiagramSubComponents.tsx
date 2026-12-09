@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { JSX } from 'react';
 import ReactDOM from 'react-dom';
 import { Box, useTheme, unstable_composeClasses as composeClasses, ThemeProvider } from '@mui/material';
 import { SankeyNodeShapeProps, SankeyFlowShapeProps, SankeyTooltipProps } from './types';

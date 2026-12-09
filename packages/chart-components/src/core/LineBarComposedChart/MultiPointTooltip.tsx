@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { JSX } from 'react';
 import { Box, useColorScheme, useTheme } from '@mui/material';
 import type { TooltipPayloadEntry } from 'recharts';
 import { LineBarComposedChartBar, LineBarComposedChartLine } from './types';

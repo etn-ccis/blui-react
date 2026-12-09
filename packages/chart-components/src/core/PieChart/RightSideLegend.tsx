@@ -1,6 +1,6 @@
 import { Box, unstable_composeClasses as composeClasses } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
-import React from 'react';
+import React, { JSX } from 'react';
 import { cx } from '@emotion/css';
 import pieChartClasses, { getPieChartUtilityClass, PieChartClasses } from './PieChartClasses';
 import { PieChartData } from './types';

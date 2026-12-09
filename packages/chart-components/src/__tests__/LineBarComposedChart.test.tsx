@@ -21,7 +21,7 @@
  * so the assertions target the lightweight stub DOM (data-testid="recharts-*").
  */
 
-import React from 'react';
+import React, { JSX } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { createTheme, ThemeProvider } from '@mui/material';

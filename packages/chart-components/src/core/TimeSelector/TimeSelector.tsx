@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { JSX } from 'react';
 import { ToggleButton, ToggleButtonGroup, Box } from '@mui/material';
 import { useColorScheme, useTheme } from '@mui/material/styles';
 import { chartUILight, dataVisLightPalette } from '../../tokens';

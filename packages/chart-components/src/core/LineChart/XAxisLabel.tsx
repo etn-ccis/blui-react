@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { JSX } from 'react';
 import { Box } from '@mui/material';
 import { LineChartClassKey } from './LineChartClasses';
 import { LineChartXChannelValueLabelProps } from './types';

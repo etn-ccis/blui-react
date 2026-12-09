@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { JSX, useEffect, useRef, useState } from 'react';
 import { Line, XAxis, YAxis, CartesianGrid, Legend, Tooltip, LineChart } from 'recharts';
 import { Box, Typography } from '@mui/material';
 import { ChannelValue } from '@brightlayer-ui/react-components';

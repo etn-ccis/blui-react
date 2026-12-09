@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { JSX } from 'react';
 import { ThresholdBarShapeProps } from './types';
 import { createBarGrowKeyframes, BarEntryMotion } from '../shared';
 import { ThresholdBarSegments } from './ThresholdBarSegments';

@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useCallback, useEffect, useRef, useId } from 'react';
+import React, { useMemo, useState, useCallback, useEffect, useRef, useId, JSX } from 'react';
 import { Box, useTheme } from '@mui/material';
 import { useColorScheme } from '@mui/material/styles';
 import { Description } from '@mui/icons-material';

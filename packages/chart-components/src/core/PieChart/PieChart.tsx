@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { JSX, useRef } from 'react';
 import { Box, unstable_composeClasses as composeClasses } from '@mui/material';
 import { useTheme, useColorScheme } from '@mui/material/styles';
 import { Description } from '@mui/icons-material';

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { JSX } from 'react';
 import { Box, Typography } from '@mui/material';
 import { chartMotion } from '../../tokens';
 import { BarChartClassKey } from './BarChartClasses';
