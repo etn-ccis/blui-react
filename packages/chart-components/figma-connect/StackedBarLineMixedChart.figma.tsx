@@ -16,7 +16,7 @@ figma.connect(
     {
         props: {},
         example: () => (
-            <LineBarChart
+            <LineBarComposedChart
                 data={[
                     { name: 'Jan', 'Legend 1': 95.7, 'Legend 2': 25.2, 'Legend 3': 51.2 },
                     { name: 'Feb', 'Legend 1': 100, 'Legend 2': 22, 'Legend 3': 50 },
@@ -33,7 +33,7 @@ figma.connect(
                 xAxisKey="name"
                 yAxisUnit="kWh"
                 showRightYAxis
-                legend
+                legendType="standard"
                 tooltip
             />
         ),

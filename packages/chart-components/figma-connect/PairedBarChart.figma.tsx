@@ -32,7 +32,7 @@ figma.connect(
                 ]}
                 xAxisKey="name"
                 yAxisUnit="kWh"
-                legend
+                legendType="standard"
                 tooltip
             />
         ),

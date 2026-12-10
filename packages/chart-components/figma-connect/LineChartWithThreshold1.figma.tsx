@@ -1,5 +1,6 @@
 import React from 'react';
-import { ChartUnderlay, LineChart } from '../src/core/LineChart';
+import { LineChart } from '../src/core/LineChart';
+import { ChartUnderlay } from '../src/components';
 import figma from '@figma/code-connect';
 
 /**
@@ -33,7 +34,7 @@ figma.connect(
                     { dataKey: 'Legend 3', stroke: '#E2721A' },
                 ]}
                 legendType="standard"
-                tooltipType="multi"
+                tooltipType="multiple"
                 yAxisUnit="kW"
                 underlay={<ChartUnderlay orientation={'horizontal'} thresholds={[100, 150]} />}
                 yReferenceLines={[

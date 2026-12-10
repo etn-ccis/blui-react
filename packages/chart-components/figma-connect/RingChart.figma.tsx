@@ -26,7 +26,7 @@ figma.connect(
                 ]}
                 size="large"
                 variant="ring"
-                legend="right"
+                legendPosition="right"
                 hideCentralValue={true}
                 tooltip
             />

@@ -1,6 +1,6 @@
 import React from 'react';
 import { BarChart } from '../src/core/BarChart';
-import { ChartUnderlay } from '../src/core/LineChart/ChartUnderlay';
+import { ChartUnderlay } from '../src/components/ChartUnderlay';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import WarningIcon from '@mui/icons-material/Warning';
 import NotificationImportantIcon from '@mui/icons-material/NotificationImportant';

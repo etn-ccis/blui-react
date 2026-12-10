@@ -26,7 +26,7 @@ figma.connect(
                 ]}
                 size="large"
                 variant="pie"
-                legend="right"
+                legendPosition="right"
                 tooltip
             />
         ),

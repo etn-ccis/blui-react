@@ -39,7 +39,7 @@ figma.connect(
                 ]}
                 xAxisKey="time"
                 yAxisUnit="kWh"
-                legend
+                legendType="standard"
             />
         ),
     }

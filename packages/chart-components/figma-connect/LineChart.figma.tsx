@@ -33,7 +33,7 @@ figma.connect(
                     { dataKey: 'Legend 3', stroke: '#E2721A' },
                 ]}
                 legendType="standard"
-                tooltipType="multi"
+                tooltipType='multiple'
                 yAxisUnit="kW"
             />
         ),
