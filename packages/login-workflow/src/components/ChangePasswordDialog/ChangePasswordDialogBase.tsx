@@ -186,9 +186,11 @@ export const ChangePasswordDialogBase: React.FC<ChangePasswordDialogProps> = (pr
                         <Grid
                             container
                             direction="row"
-                            alignItems="center"
-                            justifyContent="space-between"
-                            sx={{ width: '100%' }}
+                            sx={{
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                                width: '100%',
+                            }}
                         >
                             <Button
                                 variant="outlined"

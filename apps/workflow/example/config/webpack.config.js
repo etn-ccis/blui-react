@@ -656,6 +656,7 @@ module.exports = function (webpackEnv) {
                 }),
             // TypeScript type checking
             useTypeScript &&
+                (isEnvProduction || process.env.TYPECHECK_ON_START === 'true') &&
                 new ForkTsCheckerWebpackPlugin({
                     async: isEnvDevelopment,
                     typescript: {
