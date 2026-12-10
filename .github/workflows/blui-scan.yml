@@ -12,6 +12,7 @@ on:
       - 'apps/workflow/example/**'
       - 'packages/cli-templates/**'
       - 'packages/component-library/**'
+      - 'packages/chart-components/**'
       - 'packages/login-workflow/**'
       - 'packages/themes/**'
   pull_request:
@@ -24,6 +25,7 @@ on:
       - 'apps/workflow/example/**'
       - 'packages/cli-templates/**'
       - 'packages/component-library/**'
+      - 'packages/chart-components/**'
       - 'packages/login-workflow/**'
       - 'packages/themes/**'
   workflow_dispatch:
@@ -49,6 +51,7 @@ jobs:
           - packages/login-workflow
           - packages/themes
           - packages/cli-templates
+          - packages/chart-components
 
     defaults:
       run:
