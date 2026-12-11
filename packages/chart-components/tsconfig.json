@@ -1,0 +1,17 @@
+{
+    "compilerOptions": {
+        "allowSyntheticDefaultImports": true,
+        "declaration": true,
+        "esModuleInterop": true,
+        "jsx": "react",
+        "lib": ["es6", "es2016"],
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "resolvePackageJsonExports": false,
+        // "noEmit": true,
+        "skipLibCheck": true,
+        "target": "esnext"
+        // "allowImportingTsExtensions": true
+    },
+    "include": ["src"]
+}

@@ -1,0 +1,71 @@
+{
+    "name": "@brightlayer-ui/chart-components",
+    "version": "2.1.0-alpha.0",
+    "type": "module",
+    "description": "A collection of custom charting components from Brightlayer Charts",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "scripts": {
+        "test": "jest --config jest.config.cjs --coverage",
+        "build": "tsc --p tsconfig.lib.json",
+        "lint": "eslint \"src/**/**.{tsx,ts}\"",
+        "lint:fix": "eslint \"src/**/**.{tsx,ts}\" --fix",
+        "prettier": "prettier \"src/**/**.{ts,tsx,js,jsx,json,css,scss,html}\" --write",
+        "prettier:check": "prettier \"src/**/**.{ts,tsx,js,jsx,json,css,scss,html}\" --check",
+        "publish:package": "set npm_config_yes=true && npx -p @brightlayer-ui/publish blui-publish",
+        "figma:publish": "yarn figma connect publish",
+        "figma:unpublish": "yarn figma connect unpublish"
+    },
+    "prettier": "@brightlayer-ui/prettier-config",
+    "dependencies": {
+        "@brightlayer-ui/colors": "3.2.0-alpha.4",
+        "@emotion/css": "^11.11.2",
+        "@mui/utils": "^9.6.0",
+        "clsx": "^2.1.1"
+    },
+    "peerDependencies": {
+        "@brightlayer-ui/react-components": "^8.0.4",
+        "@mui/icons-material": "^9.1.0",
+        "@mui/material": "^9.1.0",
+        "echarts": "^6.1.0",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0",
+        "react-echarts-library": "^1.4.0",
+        "recharts": "^3.8.1"
+    },
+    "devDependencies": {
+        "@brightlayer-ui/eslint-config": "^4.0.1",
+        "@brightlayer-ui/prettier-config": "^1.0.3",
+        "@brightlayer-ui/react-components": "^8.0.4",
+        "@emotion/react": "^11.14.0",
+        "@emotion/styled": "^11.14.1",
+        "@figma/code-connect": "^1.4.8",
+        "@mui/icons-material": "^9.1.0",
+        "@mui/material": "^9.1.0",
+        "@testing-library/jest-dom": "^6.9.1",
+        "@testing-library/react": "^16.3.2",
+        "@testing-library/user-event": "^14.6.1",
+        "@types/jest": "^30.0.0",
+        "@types/react": "19.3.0",
+        "@types/react-dom": "19.3.0",
+        "@typescript-eslint/eslint-plugin": "^8.61.0",
+        "@typescript-eslint/parser": "^8.61.0",
+        "echarts": "^6.1.0",
+        "eslint": "^9.13.0",
+        "eslint-plugin-jest-dom": "^5.5.0",
+        "eslint-plugin-testing-library": "^7.16.2",
+        "jest": "^30.4.2",
+        "jest-environment-jsdom": "^30.4.1",
+        "prettier": "^3.8.4",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "react-echarts-library": "^1.4.0",
+        "recharts": "^3.8.1",
+        "ts-jest": "^29.4.11",
+        "typescript": "^6.0.3"
+    },
+    "files": [
+        "/dist",
+        "README.md"
+    ]
+}
