@@ -446,9 +446,6 @@ importers:
 
   apps/showcase:
     dependencies:
-      '@brightlayer-ui/chart-components':
-        specifier: workspace:^
-        version: link:../../packages/chart-components
       '@brightlayer-ui/colors':
         specifier: ^3.3.0-alpha.1
         version: 3.3.0
