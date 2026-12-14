@@ -1,6 +1,6 @@
 # Changelog
 
-# v10.0.0-alpha.0 (Unreleased)
+# v10.0.0 (Unreleased)
 
 ### Changed
 
