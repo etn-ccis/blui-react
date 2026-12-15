@@ -78,6 +78,14 @@ For more information on toggling modes, refer to the [MUI docs](https://mui.com/
 
 For more detailed information about the BLUI themes, refer to our [developer documentation](https://brightlayer-ui-components.github.io/react/themes/overview) site.
 
+## Migration from v9 to v10
+
+Version 10 supports MUI 9. Update your MUI dependencies and check any custom theme styles or component props for MUI 9 changes, such as the slots API.
+
+### Update Material UI
+
+Upgrade the MUI packages used by your application to versions compatible with MUI 9. Refer to the official MUI [migration docs](https://mui.com/material-ui/migration/upgrade-to-v9/) for the complete list of required package updates.
+
 ## Migration from v8 to v9
 
 In version 9, the theme now follows the standard from MUI v7. In order to use the new version, you will need to:
