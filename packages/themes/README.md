@@ -84,7 +84,7 @@ Version 10 supports MUI 9. Update your MUI dependencies and check any custom the
 
 ### Update Material UI
 
-Ensure you have updated your Material UI dependencies to version 9 (this includes `@mui/material`, `@mui/icons-material`, etc.). Refer to the official MUI [migration docs](https://mui.com/material-ui/migration/upgrade-to-v9/) for more details.
+Upgrade the MUI packages used by your application to versions compatible with MUI 9. Refer to the official MUI [migration docs](https://mui.com/material-ui/migration/upgrade-to-v9/) for the complete list of required package updates.
 
 ## Migration from v8 to v9
 
