@@ -19,7 +19,7 @@ yarn add @brightlayer-ui/react-components
 
 See the [developer documentation](https://brightlayer-ui-components.github.io/react) site for detailed information on using these components.
 
-> For use with MUI 9, use version 9 of `@brightlayer-ui/react-components` and version 10 of `@brightlayer-ui/react-themes`.
+> For use with MUI 6+, you must be using version 7 of @brightlayer-ui/react-components and version 8 of @brightlayer-ui/react-themes.
 
 ## Migration from v8 to v9
 
