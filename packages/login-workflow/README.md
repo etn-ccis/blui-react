@@ -75,6 +75,13 @@ The migration to v7 from v6 should be very straightforward — all usage remains
 "@mui/material": "^7.1.1",
 ```
 
+# Migrating from v7 => v8
+
+Version 8 updates the Login Workflow package to support MUI 9. Update the MUI
+peer dependencies used by your application and review any custom MUI component
+props for compatibility with MUI 9. Refer to the official [MUI migration
+documentation](https://mui.com/material-ui/migration/upgrade-to-v9/) for details.
+
 # Migrating from v5 => v6
 
 The migration to v6 from v5 should be very straightforward — all usage remains the same if you are using the custom login flow. However, version 6 has introduced new MUI v6. And two new peer dependencies that you will need to install:
