@@ -21,6 +21,18 @@ See the [developer documentation](https://brightlayer-ui-components.github.io/re
 
 > For use with MUI 6+, you must be using version 7 of @brightlayer-ui/react-components and version 8 of @brightlayer-ui/react-themes.
 
+## Migration from v8 to v9
+
+Version 9 of the component library supports MUI 9. Upgrade your MUI dependencies and review custom component props and theme overrides for MUI 9 changes. Refer to the official MUI [migration docs](https://mui.com/material-ui/migration/upgrade-to-v9/) for details.
+
+### Update Material UI
+
+Upgrade the MUI packages used by your application to versions compatible with MUI 9.
+
+### Review component props and theme overrides
+
+If your application customizes MUI components, migrate deprecated props to the slots API where required (for example, `MenuListProps` to `slotProps.list`) and update custom theme overrides to match MUI 9 slot names and selectors.
+
 ## Migration from v7 to v8
 
 With the release of version 7, Brightlayer UI React Components have been updated to use Material UI v7. The usage of the BLUI components remains the same, but there may be some updates required in your project to migrate to MUI v7.

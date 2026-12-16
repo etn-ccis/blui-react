@@ -1,5 +1,12 @@
 # Changelog
 
+## v9.0.0 (Unreleased)
+
+### Changed
+
+- Upgraded the component library to support Material UI v9.
+- Updated component APIs, icon imports, and theme integration for MUI v9 compatibility.
+
 ## v8.0.6 (Oct 30, 2026)
 
 ### Added
