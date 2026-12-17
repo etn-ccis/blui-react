@@ -176,7 +176,6 @@ jobs:
               run: npm install -g pnpm
             - name: Install dependencies
               run: pnpm install
-              working-directory: packages/login-workflow/dist
             - name: Publish package
               run: npm run publish:package -- -b ${{ env.BRANCH }}
               working-directory: packages/login-workflow/dist
@@ -207,7 +206,6 @@ jobs:
               run: npm install -g pnpm
             - name: Install dependencies
               run: pnpm install
-              working-directory: packages/login-workflow/dist
             - name: Publish package
               run: npm run publish:package -- -b ${{ env.BRANCH }}
               working-directory: packages/login-workflow/dist
