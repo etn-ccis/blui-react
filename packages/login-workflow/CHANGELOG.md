@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Upgraded the login workflow package to support Material UI v9.s
+- Upgraded the login workflow package to support Material UI v9.
 - Upgraded to the latest @brightlayer-ui packages.
 
 ## v7.0.3 (February 3, 2026)
