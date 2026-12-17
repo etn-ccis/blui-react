@@ -28,7 +28,7 @@
         "i18next-browser-languagedetector": "^8.0.0"
     },
     "peerDependencies": {
-        "@brightlayer-ui/react-components": "^9.0.0-alpha.0",
+        "@brightlayer-ui/react-components": "^8.0.5",
         "@emotion/react": "^11.7.1",
         "@emotion/styled": "^11.6.0",
         "@mui/icons-material": "^9.0.0",
