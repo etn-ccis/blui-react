@@ -1,0 +1,120 @@
+import Box from "@mui/material/Box";
+import * as Colors from "@brightlayer-ui/colors";
+
+<Box sx={(theme) => ({
+    minWidth: 0,
+    '& code': {
+        border: 0,
+    },
+    '& pre': {
+        overflowX: 'auto',
+    },
+    ...theme.applyStyles('light', {
+        '& pre': {
+            backgroundColor: Colors.darkBlack[300],
+            p: 2,
+        },
+    }),
+    ...theme.applyStyles("dark", {
+          '& pre': {
+          backgroundColor: Colors.darkBlack[400],
+            p: 2,
+        },
+        }),
+})}>
+
+# Installation Guide
+
+`@blui-community/bl-charts-components` is a collection of customizable chart components developed by Brightlayer Charts and integrated with Brightlayer UI. The components are built on top of [Recharts](https://recharts.github.io/), [Apache ECharts](https://echarts.apache.org/) and [Material UI](https://mui.com/material-ui/getting-started/), and follow Brightlayer Charts design standards.
+
+## Prerequisites
+
+Your application should be a React 19 project using Material UI v9. If you are starting a new project, we recommend using the [Brightlayer UI CLI](https://brightlayer-ui.github.io/development/frameworks-web/react) to scaffold an application that is already configured with the Brightlayer UI themes.
+
+## Install the Package
+
+Run the following command in your project root:
+
+```bash
+npm install @blui-community/bl-charts-components
+# or with yarn
+yarn add @blui-community/bl-charts-components
+```
+
+## Install Peer Dependencies
+
+This package relies on the following peer dependencies. Make sure they are installed in your project:
+
+| Package                            | Version   |
+| ---------------------------------- | --------- |
+| `@brightlayer-ui/react-components` | `^8.0.4`  |
+| `@mui/material`                    | `^9.1.0`  |
+| `@mui/icons-material`              | `^9.1.0`  |
+| `react`                            | `^19.0.0` |
+| `react-dom`                        | `^19.0.0` |
+| `recharts`                         | `^3.8.1`  |
+| `echarts`                          | `^6.1.0`  |
+| `react-echarts-library`            | `^1.4.0`  |
+
+You can install them all at once by running:
+
+```bash
+npm install @brightlayer-ui/react-components @mui/material @mui/icons-material @emotion/react @emotion/styled react react-dom recharts echarts react-echarts-library
+# or with yarn
+yarn add @brightlayer-ui/react-components @mui/material @mui/icons-material @emotion/react @emotion/styled react react-dom recharts echarts react-echarts-library
+```
+
+`@emotion/react` and `@emotion/styled` are required by Material UI.
+
+## Using the Components
+
+Import the components you need directly from the package:
+
+```tsx
+import {
+  BarChart,
+  LineChart,
+  PieChart,
+} from "@blui-community/bl-charts-components";
+```
+
+Each chart takes a `data` array, where every object represents one data point:
+
+```tsx
+import React from "react";
+import { BarChart } from "@blui-community/bl-charts-components";
+
+const data = [
+  { name: "Mon", Battery: 120 },
+  { name: "Tue", Battery: 98 },
+  { name: "Wed", Battery: 140 },
+];
+
+export const EnergyChart = (): JSX.Element => (
+  <BarChart
+    data={data}
+    xAxisKey="name"
+    yAxisUnit="W"
+    size="large"
+    bars={[{ dataKey: "Battery" }]}
+    tooltip
+  />
+);
+```
+
+## Available Components
+
+| Category         | Components                                      |
+| ---------------- | ----------------------------------------------- |
+| Bar Charts       | `BarChart`                                      |
+| Line Charts      | `LineChart`                                     |
+| Pie Charts       | `PieChart`                                      |
+| Gauge Charts     | `GaugeChart`                                    |
+| Sankey Diagrams  | `SankeyDiagram`                                 |
+| Heatmaps         | `BarColumnHeatmapChart`, `CalendarHeatmapChart` |
+| Combo Charts     | `LineBarComposedChart`                          |
+| Data Granularity | `TimeSelector`, `ChartUnderlay`                 |
+
+Refer to the **Examples**, **API Docs** and **Playground** tabs of each component in the navigation menu for detailed usage and the full list of props.
+
+</Box>

@@ -1,0 +1,16 @@
+# DataManipulation
+
+The `DataManipulation` component is used to display a line chart with customizable data, legends, tooltips, and granularity options.
+
+## Props
+
+| Name          | Type                                                                   | Default | Description                                                                                    |
+| ------------- | ---------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------- |
+| `lines`       | `Array<{ dataKey: string; stroke: string; strokeDasharray?: string }>` | `[]`    | Array of line configurations for the chart. Each line requires a `dataKey` and `stroke` color. |
+| `xAxisKey`    | `string`                                                               |         | The key in the data object to use for the X-axis.                                              |
+| `data`        | `object`                                                               |         | The data object containing `partial` and `full` datasets for different granularities.          |
+| `legend`      | `boolean`                                                              | `true`  | Whether to display the legend.                                                                 |
+| `tooltip`     | `boolean`                                                              | `true`  | Whether to display the tooltip.                                                                |
+| `dots`        | `boolean`                                                              | `true`  | Whether to display dots on the lines.                                                          |
+| `graphWidth`  | `number`                                                               |         | The width of the chart.                                                                        |
+| `graphHeight` | `number`                                                               |         | The height of the chart.                                                                       |

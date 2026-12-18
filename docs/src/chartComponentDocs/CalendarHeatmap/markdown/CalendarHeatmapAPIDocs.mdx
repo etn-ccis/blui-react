@@ -1,0 +1,55 @@
+## Cell Data
+
+| Key | Description | Type | Required |
+|---|---|---|---|
+| `date` | Date represented by the cell. ISO `YYYY-MM-DD` strings use local calendar dates. | `Date \| string \| number` | Yes |
+| `value` | Numeric value that determines the cell color. | `number` | Yes |
+
+## Calendar Heatmap API
+
+| Prop Name | Description | Type | Required | Default |
+|---|---|---|---|---|
+| `data` | Dated values to render. | `CalendarHeatmapDataPoint[]` | Yes | |
+| `animate` | Reveals and fades the plot once on first populated render. Axes/legends stay static; data, hover, and resize updates do not replay entry. | `boolean` | No | `true` |
+| `year` | Calendar year to display. Data from other years is ignored. | `number` | No | First valid data year, then current year |
+| `legendStyle` | Discrete row or continuous gradient legend. | `'row' \| 'gradient'` | No | `'row'` |
+| `legendCount` | Number of generated legend buckets when `legendBoundaries` is omitted. Invalid values resolve to one bucket. Either `legendCount` or `legendBoundaries` must be provided. | `number` | Conditional | |
+| `legendBoundaries` | Explicit interior bucket boundaries. When provided, these take precedence over `legendCount` and create `length + 1` buckets. Either `legendBoundaries` or `legendCount` must be provided. | `number[]` | Conditional | |
+| `legendLabels` | Custom row labels ordered highest to lowest. Provide one label per resolved bucket. | `string[]` | No | Generated ranges |
+| `legendColors` | Per-bucket color/opacity overrides ordered highest to lowest. Entries can be a hex color, `{ color?, opacity? }`, or `null` to retain the generated color. | `HeatmapLegendColors` | No | |
+| `color` | Base cell color. | `string` | No | Theme data-vis blue |
+| `cornerRadius` | Cell corner radius in px. | `number` | No | `1` |
+| `cellGap` | Gap between adjacent cells in px. | `number` | No | `2` |
+| `columnGap` | Additional gap between month groups in px. A blank week-column is added only when the next month starts on Monday. | `number` | No | `2` |
+| `xAxisLabelFormatter` | Formats visible month labels. Receives the default short month label and its zero-based month index. | `(label: string, index: number) => string` | No | Short month names |
+| `yAxisLabelFormatter` | Formats visible weekday labels. Receives the full weekday label and its Monday-first zero-based index. | `(label: string, index: number) => string` | No | Full weekday names |
+| `unit` | Unit shown with values. | `string` | No | `''` |
+| `unitPrefix` | Places the unit before the value. | `boolean` | No | `false` |
+| `gradientPosition` | Gradient legend side. Applies when `legendStyle="gradient"`. | `'left' \| 'right'` | No | `'right'` |
+| `gradientBarWidth` | Gradient width, clamped to 8-24px in multiples of four. Applies when `legendStyle="gradient"`. | `number` | No | `8` |
+| `gradientGap` | Gap in px between the fixed heatmap plot and gradient legend. Values below `0` resolve to `0`; reducing the gap widens endpoint labels. Applies when `legendStyle="gradient"`. | `number` | No | `40` |
+| `tooltip` | Enables hover and keyboard-focus tooltip. | `boolean` | No | `true` |
+| `tooltipValueLabel` | Label shown next to the value in the tooltip. Required when `tooltip` is omitted or `true`; optional when `tooltip={false}`. | `string` | Conditional | |
+| `tooltipFormatter` | Replaces the default tooltip body with an HTML string. Context includes `date`, `dateLabel`, `dayLabel`, `value`, `formattedValue`, and `color`. | `(context: CalendarHeatmapTooltipContext) => string` | No | |
+| `height` | Chart height in px. | `number` | No | `236` |
+| `width` | Chart width. | `number \| string` | No | `'100%'` |
+| `ariaLabel` | Accessible chart label. | `string` | No | `'Calendar heatmap'` |
+| `emptyStateProps` | Overrides empty-state content when no valid data exists for the selected year. `EmptyStateProps` requires `icon` and `title`. | `EmptyStateProps` | No | Default title, description, and icon |
+| `classes` | Inner style classes: `root`, `chartContainer`, `legend`, `emptyState`. | `Partial<CalendarHeatmapChartClasses>` | No | |
+
+## Style Override Classes
+
+You can override the default styles used by Brightlayer UI by:
+
+- using the `sx` prop
+- passing a `classes` prop with keys from the Class key column below
+- using the Global CSS Class in your main stylesheet
+
+For more details on styling options check out our [Styling Guide](https://github.com/etn-ccis/blui-react/blob/master/docs/src/shared/markdown/StyleOverridesGuide.md).
+
+| Class key | Target |
+|---|---|
+| `root` | Outermost wrapper |
+| `chartContainer` | Weekday labels and calendar grid |
+| `legend` | Active row or gradient legend |
+| `emptyState` | Empty-state container |

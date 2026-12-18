@@ -1,0 +1,52 @@
+import React, { useEffect } from 'react';
+import { DataSankeyDiagram } from '../examples/DataSankeyDiagram';
+import { SankeyDiagramWithLabels } from '../examples/SankeyDiagramWithLabels';
+import { CustomColorSankeyDiagram } from '../examples/CustomColorSankeyDiagram';
+import { VerticalValueLegendSankeyDiagram } from '../examples/VerticalValueLegendSankeyDiagram';
+import { CustomTooltipSankeyDiagram } from '../examples/CustomTooltipSankeyDiagram';
+
+export const SankeyDiagramExamples = ({ section }) => {
+
+  useEffect(() => {
+    if (section) {
+      const element = document.getElementById(section);
+      if (element) {
+        const headerOffset = 150;
+        const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+        const offsetPosition = elementPosition - headerOffset;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'instant'
+        });
+      }
+    }
+  }, [section]);
+
+  return (
+    <>
+      <h2 id="Data_Setup">Data Setup and Structure</h2>
+      <p>The Sankey Diagram requires two datasets to render: <code>nodes</code> and <code>flows</code>. Each node must have a unique <code>id</code> and an optional <code>label</code>. Flows define the directional connections — each flow must reference a valid source and target node <code>id</code>, a numeric <code>value</code> that controls the flow band thickness, and an optional <code>secondaryValue</code> for a second metric (e.g. CO₂ footprint) shown in the tooltip.</p>
+      <DataSankeyDiagram />
+
+      <h2 id="Sankey_Diagram_With_Labels">Sankey Diagram</h2>
+      <p>The default <code>&lt;SankeyDiagram&gt;</code> renders nodes as colored rectangles connected by smooth Bézier flow bands. Node heights are proportional to their total flow value, and colors are automatically assigned per column from the Brightlayer Charts design-token palette. Set <code>showLabels</code> to <code>true</code> to display a text label to the right of each node, falling back to the node's <code>id</code> when no <code>label</code> is provided. Labels are rendered as SVG text using the active MUI theme color, so they adapt automatically to light and dark mode. Hover over any node or flow band to see the tooltip with primary and secondary values.</p>
+      <SankeyDiagramWithLabels />
+
+      <h2 id="Vertical_Value_Legend">Vertical Value Legend</h2>
+      <p>Set <code>showNodeValues</code> to <code>true</code> (together with <code>showLabels</code>) to display each node's primary value inline with its label. Users can read both at a glance without hovering for the tooltip — useful for static views or printed output.</p>
+      <VerticalValueLegendSankeyDiagram />
+
+      <h2 id="Custom_Color_Sankey_Diagram">Custom Colors</h2>
+      <p>Pass an array of color strings to <code>levelColors</code> — index 0 maps to the first column, index 1 to the second, and so on. All nodes in a column and the flow bands connecting it are painted with that color; when fewer colors than columns are provided, the array wraps cyclically. A per-node <code>color</code> prop always overrides <code>levelColors</code> for individual nodes. This example also uses <code>height</code> and <code>width</code> to set a custom canvas size (defaults: <code>520</code> × <code>960</code>), and the <code>classes</code> prop to attach a CSS class to the tooltip — targeted via MUI <code>GlobalStyles</code> to override tooltip text color to <code>theme.palette.primary.main</code>.</p>
+      <CustomColorSankeyDiagram />
+
+      <h2 id="Custom_Tooltip">Custom Tooltip</h2>
+      <p>The <code>tooltipContent</code> render prop replaces the built-in tooltip with full control over rendering — no wrapper, no fixed dimensions. The context passed to it is a discriminated union: <code>{"{ type: 'node', node, position }"}</code> when hovering a node or <code>{"{ type: 'flow', flow, position }"}</code> when hovering a flow band. The <code>position</code> object holds pre-computed viewport-safe <code>left</code> and <code>top</code> coordinates you can apply directly to a <code>position: fixed</code> element. This example demonstrates a node tooltip styled with the node's palette color as a border accent, and a flow tooltip that adds a derived <em>carbon intensity</em> metric computed from <code>secondaryValue / value</code>.</p>
+      <CustomTooltipSankeyDiagram />
+
+    </>
+  );
+};
+
+export default SankeyDiagramExamples;
