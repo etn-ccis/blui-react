@@ -67,7 +67,7 @@ export const App = (): React.JSX.Element => {
                     <Box style={{ maxWidth: 600, margin: '0 auto' }}>
                         <Box style={{ textAlign: 'center' }}>
                             <BluiSVGStyled size={sm ? 100 : 160} color={theme.vars.palette.primary.main} />
-                            <Typography variant={sm ? 'h4' : 'h2'} paragraph>
+                            <Typography variant={sm ? 'h4' : 'h2'} sx={{ marginBottom: '16px' }}>
                                 Welcome to Brightlayer{' '}
                                 <Box
                                     component="span"
@@ -87,12 +87,12 @@ export const App = (): React.JSX.Element => {
                             <>
                                 <Divider sx={{ my: 3 }} />
                                 <Grid container spacing={2}>
-                                    <Grid item xs={12} sm={6}>
+                                    <Grid size={{ xs: 12, sm: 6 }}>
                                         <Button target={'_blank'} href={'https://brightlayer-ui.github.io/'}>
                                             Brightlayer UI Documentation
                                         </Button>
                                     </Grid>
-                                    <Grid item xs={12} sm={6}>
+                                    <Grid size={{ xs: 12, sm: 6 }}>
                                         <Button
                                             target={'_blank'}
                                             href={'https://brightlayer-ui.github.io/development/frameworks-web/react'}
@@ -100,12 +100,12 @@ export const App = (): React.JSX.Element => {
                                             React Getting Started Guide
                                         </Button>
                                     </Grid>
-                                    <Grid item xs={12} sm={6}>
+                                    <Grid size={{ xs: 12, sm: 6 }}>
                                         <Button target={'_blank'} href={'https://brightlayer-ui.github.io/patterns'}>
                                             Design Pattern Descriptions
                                         </Button>
                                     </Grid>
-                                    <Grid item xs={12} sm={6}>
+                                    <Grid size={{ xs: 12, sm: 6 }}>
                                         <Button
                                             target={'_blank'}
                                             href={'https://brightlayer-ui-components.github.io/react/'}
@@ -113,7 +113,7 @@ export const App = (): React.JSX.Element => {
                                             Brightlayer UI React Component Library
                                         </Button>
                                     </Grid>
-                                    <Grid item xs={12} sm={6}>
+                                    <Grid size={{ xs: 12, sm: 6 }}>
                                         <Button
                                             target={'_blank'}
                                             href={'https://github.com/etn-ccis?q=blui&type=all&language=&sort='}
@@ -121,7 +121,7 @@ export const App = (): React.JSX.Element => {
                                             Visit Us on GitHub
                                         </Button>
                                     </Grid>
-                                    <Grid item xs={12} sm={6}>
+                                    <Grid size={{ xs: 12, sm: 6 }}>
                                         <Button
                                             target={'_blank'}
                                             href={'https://github.com/etn-ccis/blui-react-design-patterns'}
@@ -129,12 +129,12 @@ export const App = (): React.JSX.Element => {
                                             Design Pattern Source on GitHub
                                         </Button>
                                     </Grid>
-                                    <Grid item xs={12} sm={6}>
+                                    <Grid size={{ xs: 12, sm: 6 }}>
                                         <Button target={'_blank'} href={'https://brightlayer-ui.github.io/roadmap'}>
                                             Release Roadmap
                                         </Button>
                                     </Grid>
-                                    <Grid item xs={12} sm={6}>
+                                    <Grid size={{ xs: 12, sm: 6 }}>
                                         <Button
                                             target={'_blank'}
                                             href={'https://brightlayer-ui.github.io/community/contactus'}
