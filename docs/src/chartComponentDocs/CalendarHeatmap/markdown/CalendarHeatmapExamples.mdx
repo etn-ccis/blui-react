@@ -1,0 +1,58 @@
+import { DataCalendarHeatmap } from '../examples/DataCalendarHeatmap';
+import { CalendarHeatmapExample } from '../examples/CalendarHeatmapExample';
+import { GradientCalendarHeatmapExample } from '../examples/GradientCalendarHeatmapExample';
+import { CustomScaleCalendarHeatmapExample } from '../examples/CustomScaleCalendarHeatmapExample';
+import { LegendColorsCalendarHeatmapExample } from '../examples/LegendColorsCalendarHeatmapExample';
+import { AxisFormattingCalendarHeatmapExample } from '../examples/AxisFormattingCalendarHeatmapExample';
+import { ResponsiveCalendarHeatmapExample } from '../examples/ResponsiveCalendarHeatmapExample';
+import { EmptyStateCalendarHeatmapExample } from '../examples/EmptyStateCalendarHeatmapExample';
+
+## Data Setup and Structure
+
+The Calendar Heatmap expects a flat array of daily data points. Each point contains a `date` and a numeric `value` that controls the cell's color intensity. Dates can be supplied as `Date` objects, timestamps, or ISO `YYYY-MM-DD` strings. Use the optional `year` prop to choose which calendar year is displayed; values from other years are ignored.
+
+<DataCalendarHeatmap />
+
+The example generates one data point for every day in 2026. The chart derives the month, week column, and Monday-through-Sunday row from each date, so callers do not need to calculate grid coordinates. Missing dates are left blank, making gaps in the source data visible.
+
+## Basic Calendar Heatmap
+
+Provide `data` and a `year` to render a complete annual timeline. The default row legend divides the data range into four buckets. Use `legendBoundaries` when domain-specific thresholds are more meaningful than evenly divided ranges, and use `unit` and `tooltipValueLabel` to give values context.
+
+<CalendarHeatmapExample />
+
+## Gradient Legend
+
+Set `legendStyle="gradient"` to map values through a continuous color scale. The scale uses the minimum and maximum values from the selected year. Use `gradientPosition` to place the bar on either side, `gradientBarWidth` to select a thickness from 8px through 24px in increments of four, and `gradientGap` to move the legend without resizing the plot. Reducing the gap gives more width to endpoint labels.
+
+<GradientCalendarHeatmapExample />
+
+## Custom Scale and Cell Appearance
+
+Customize the discrete scale with `legendBoundaries` and highest-to-lowest `legendLabels`. The `color` prop becomes the base for the generated intensity ramp. A blank week-column separates months when the next month starts on Monday; partial boundary weeks remain adjacent, with `columnGap` adding extra pixel spacing. Cell shape and spacing can be tuned independently with `cornerRadius`, `cellGap`, and `columnGap` while preserving the date layout.
+
+<CustomScaleCalendarHeatmapExample />
+
+## Custom Legend Colors
+
+Use `legendColors` to override individual buckets with custom colors or opacities. Entries are ordered from highest to lowest and align with `legendLabels`. Pass `null` to retain the generated base-color treatment for a bucket. The resolved colors are applied to both the legend and matching calendar cells.
+
+<LegendColorsCalendarHeatmapExample />
+
+## Axis and Value Formatting
+
+Calendar axis text is configured with formatter callbacks. `yAxisLabelFormatter` receives each full weekday label and its Monday-first index, while `xAxisLabelFormatter` receives each short month label and its month index. The playground provides full/short weekday presets and short/numeric/full month presets. Use `unit` and `unitPrefix` to format legend and tooltip values.
+
+<AxisFormattingCalendarHeatmapExample />
+
+## Responsive Sizing and Style Overrides
+
+Set `width="100%"` to let the chart follow its container and provide `height` when a stable vertical canvas is needed. The `classes` prop exposes the root, chart container, legend, and empty-state slots for targeted styling. This example also disables tooltips and supplies an accessible chart label.
+
+<ResponsiveCalendarHeatmapExample />
+
+## Empty State
+
+When no valid values exist for the selected year, the chart displays an empty state instead of an incomplete calendar. Use `emptyStateProps` to provide guidance that fits the surrounding workflow, such as selecting another year or connecting a data source.
+
+<EmptyStateCalendarHeatmapExample />

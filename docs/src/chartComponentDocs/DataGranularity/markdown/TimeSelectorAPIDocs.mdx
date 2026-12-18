@@ -1,0 +1,9 @@
+## Time Selector API
+
+| Prop Name          | Description                                                 | Type                                                      | Required | Default |
+| ------------------ | ----------------------------------------------------------- | --------------------------------------------------------- | -------- | ------- |
+| `graphWidth`       | The width of the graph container.                           | `number`                                                  | No       | `900`   |
+| `searchCurrent`    | Indicates whether the "Partial" or "Full" view is selected. | `boolean`                                                 | No       |         |
+| `setSearchCurrent` | Callback function to update the `searchCurrent` state.      | `(value: boolean) => void`                                | No       |         |
+| `granularity`      | The selected time granularity.                              | `"day" \| "week" \| "month" \| "year"`                    | No       |         |
+| `setGranularity`   | Callback function to update the `granularity` state.        | `(value: "day" \| "week"   \| "month" \| "year") => void` | No       |         |

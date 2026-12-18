@@ -129,6 +129,38 @@ import { ProgressIconPlaygroundComponent } from '../../componentDocs/ProgressIco
 import { TwoToneIconPlaygroundComponent } from '../../componentDocs/TwoToneIcon/playground';
 import { SlashedIconPlaygroundComponent } from '../../componentDocs/SlashedIcon/playground';
 
+// Chart components markdown
+import BarChartExamples from '../../chartComponentDocs/BarCharts/markdown/BarChartExamples.mdx';
+import BarChartAPIDocs from '../../chartComponentDocs/BarCharts/markdown/BarChartAPIDocs.mdx';
+import { BarChartPlaygroundComponent } from '../../chartComponentDocs/BarCharts/playground';
+import LineChartExamples from '../../chartComponentDocs/LineCharts/markdown/LineChartExamples.mdx';
+import LineChartAPIDocs from '../../chartComponentDocs/LineCharts/markdown/LineChartAPIDocs.mdx';
+import { LineChartPlaygroundComponent } from '../../chartComponentDocs/LineCharts/playground';
+import PieChartExamples from '../../chartComponentDocs/PieCharts/markdown/PieChartExamples.mdx';
+import PieChartAPIDocs from '../../chartComponentDocs/PieCharts/markdown/PieChartAPIDocs.mdx';
+import { PieChartPlaygroundComponent } from '../../chartComponentDocs/PieCharts/playground';
+import GaugeChartExamples from '../../chartComponentDocs/GaugeCharts/markdown/GaugeChartExamples.mdx';
+import GaugeChartAPIDocs from '../../chartComponentDocs/GaugeCharts/markdown/GaugeChartAPIDocs.mdx';
+import { GaugePlaygroundComponent } from '../../chartComponentDocs/GaugeCharts/playground';
+import SankeyDiagramExamples from '../../chartComponentDocs/SankeyDiagram/markdown/SankeyDiagramExamples.mdx';
+import SankeyDiagramAPIDocs from '../../chartComponentDocs/SankeyDiagram/markdown/SankeyDiagramAPIDocs.mdx';
+import { SankeyDiagramPlaygroundComponent } from '../../chartComponentDocs/SankeyDiagram/playground';
+import BarColumnHeatmapExamples from '../../chartComponentDocs/BarColumnHeatmap/markdown/BarColumnHeatmapExamples.mdx';
+import BarColumnHeatmapAPIDocs from '../../chartComponentDocs/BarColumnHeatmap/markdown/BarColumnHeatmapAPIDocs.mdx';
+import { BarColumnHeatmapPlayground } from '../../chartComponentDocs/BarColumnHeatmap/playground';
+import CalendarHeatmapExamples from '../../chartComponentDocs/CalendarHeatmap/markdown/CalendarHeatmapExamples.mdx';
+import CalendarHeatmapAPIDocs from '../../chartComponentDocs/CalendarHeatmap/markdown/CalendarHeatmapAPIDocs.mdx';
+import { CalendarHeatmapPlayground } from '../../chartComponentDocs/CalendarHeatmap/playground';
+import LineBarComposedChartExamples from '../../chartComponentDocs/LineBarComposedCharts/markdown/LineBarComposedChartExamples.mdx';
+import LineBarComposedChartAPIDocs from '../../chartComponentDocs/LineBarComposedCharts/markdown/LineBarComposedChartAPIDocs.mdx';
+import { LineBarComposedChartPlaygroundComponent } from '../../chartComponentDocs/LineBarComposedCharts/playground';
+import TimeSelectorExamples from '../../chartComponentDocs/DataGranularity/markdown/TimeSelectorExamples.mdx';
+import TimeSelectorAPIDocs from '../../chartComponentDocs/DataGranularity/markdown/TimeSelectorAPIDocs.mdx';
+import { TimeSelectorPlaygroundComponent } from '../../chartComponentDocs/DataGranularity/playground/TimeSelectorPlayground';
+import ChartUnderlayExamples from '../../chartComponentDocs/DataGranularity/markdown/ChartUnderlayExamples.mdx';
+import { ChartUnderlayPlayground } from '../../chartComponentDocs/DataGranularity/playground/ChartUnderlayPlayground';
+import ChartUnderlayAPIDocs from '../../chartComponentDocs/DataGranularity/markdown/ChartUnderlayAPIDocs.mdx';
+
 export type RouteConfig = Omit<RouteProps, 'children'> & {
     title: string;
     icon?: React.JSX.Element;
@@ -898,6 +930,251 @@ export const pageDefinitions: RouteConfig[] = [
                         title: 'Verify Code',
                         path: 'verify-code/',
                         element: <MarkdownPage title={'Verify Code'} markdown={VerifyCode} />,
+                    },
+                ],
+            },
+        ],
+    },
+    {
+        title: 'Chart Components',
+        path: '/chart-components/',
+        element: <Outlet />,
+        pages: [
+            {
+                title: 'Bar Charts',
+                path: 'bar-charts/',
+                element: <ComponentPreviewPage title={'Bar Chart'} />,
+                children: [
+                    {
+                        title: 'examples',
+                        path: 'examples',
+                        element: <BarChartExamples />,
+                    },
+                    {
+                        title: 'API Docs',
+                        path: 'api-docs',
+                        element: <BarChartAPIDocs />,
+                    },
+                    {
+                        title: 'playground',
+                        path: 'playground',
+                        element: <BarChartPlaygroundComponent />,
+                    },
+                ],
+            },
+            {
+                title: 'Line Charts',
+                path: 'line-charts/',
+                element: <ComponentPreviewPage title={'Line Chart'} />,
+                children: [
+                    {
+                        title: 'examples',
+                        path: 'examples',
+                        element: <LineChartExamples />,
+                    },
+                    {
+                        title: 'API Docs',
+                        path: 'api-docs',
+                        element: <LineChartAPIDocs />,
+                    },
+                    {
+                        title: 'playground',
+                        path: 'playground',
+                        element: <LineChartPlaygroundComponent />,
+                    },
+                ],
+            },
+            {
+                title: 'Pie Charts',
+                path: 'pie-charts/',
+                element: <ComponentPreviewPage title={'Pie Chart'} />,
+                children: [
+                    {
+                        title: 'examples',
+                        path: 'examples',
+                        element: <PieChartExamples />,
+                    },
+                    {
+                        title: 'API Docs',
+                        path: 'api-docs',
+                        element: <PieChartAPIDocs />,
+                    },
+                    {
+                        title: 'playground',
+                        path: 'playground',
+                        element: <PieChartPlaygroundComponent />,
+                    },
+                ],
+            },
+            {
+                title: 'Gauge Charts',
+                path: 'gauge-charts/',
+                element: <ComponentPreviewPage title={'Gauge Chart'} />,
+                children: [
+                    {
+                        title: 'examples',
+                        path: 'examples',
+                        element: <GaugeChartExamples />,
+                    },
+                    {
+                        title: 'API Docs',
+                        path: 'api-docs',
+                        element: <GaugeChartAPIDocs />,
+                    },
+                    {
+                        title: 'playground',
+                        path: 'playground',
+                        element: <GaugePlaygroundComponent />,
+                    },
+                ],
+            },
+            {
+                title: 'Sankey Diagrams',
+                path: 'sankey-diagram/',
+                element: <ComponentPreviewPage title={'Sankey Diagram'} />,
+                children: [
+                    {
+                        title: 'examples',
+                        path: 'examples',
+                        element: <SankeyDiagramExamples />,
+                    },
+                    {
+                        title: 'API Docs',
+                        path: 'api-docs',
+                        element: <SankeyDiagramAPIDocs />,
+                    },
+                    {
+                        title: 'playground',
+                        path: 'playground',
+                        element: <SankeyDiagramPlaygroundComponent />,
+                    },
+                ],
+            },
+            {
+                title: 'Heatmap',
+                path: 'heatmap/',
+                pages: [
+                    {
+                        title: 'Bar Column Heatmap',
+                        path: 'bar-column-heatmap/',
+                        element: <ComponentPreviewPage title={'Bar Column Heatmap'} />,
+                        children: [
+                            {
+                                title: 'examples',
+                                path: 'examples',
+                                element: <BarColumnHeatmapExamples />,
+                            },
+                            {
+                                title: 'API Docs',
+                                path: 'api-docs',
+                                element: <BarColumnHeatmapAPIDocs />,
+                            },
+                            {
+                                title: 'playground',
+                                path: 'playground',
+                                element: <BarColumnHeatmapPlayground />,
+                            },
+                        ],
+                    },
+                    {
+                        title: 'Calendar Heatmap',
+                        path: 'calendar-heatmap/',
+                        element: <ComponentPreviewPage title={'Calendar Heatmap'} />,
+                        children: [
+                            {
+                                title: 'examples',
+                                path: 'examples',
+                                element: <CalendarHeatmapExamples />,
+                            },
+                            {
+                                title: 'API Docs',
+                                path: 'api-docs',
+                                element: <CalendarHeatmapAPIDocs />,
+                            },
+                            {
+                                title: 'playground',
+                                path: 'playground',
+                                element: <CalendarHeatmapPlayground />,
+                            },
+                        ],
+                    },
+                ],
+            },
+            {
+                title: 'Combo Charts',
+                path: 'combo-charts/',
+                element: <ComponentPreviewPage title={'Combo Charts'} />,
+                children: [
+                    {
+                        title: 'examples',
+                        path: 'examples',
+                        element: <LineBarComposedChartExamples />,
+                    },
+                    {
+                        title: 'API Docs',
+                        path: 'api-docs',
+                        element: <LineBarComposedChartAPIDocs />,
+                    },
+                    {
+                        title: 'playground',
+                        path: 'playground',
+                        element: <LineBarComposedChartPlaygroundComponent />,
+                    },
+                ],
+            },
+            {
+                title: 'Shared',
+                path: 'shared/',
+                pages: [
+                    {
+                        title: 'Data Granularity',
+                        path: 'data-granularity/',
+                        pages: [
+                            {
+                                title: 'Time Selector',
+                                path: 'timeselector/',
+                                element: <ComponentPreviewPage title={'Time Selector'} />,
+                                children: [
+                                    {
+                                        title: 'examples',
+                                        path: 'examples',
+                                        element: <TimeSelectorExamples />,
+                                    },
+                                    {
+                                        title: 'API Docs',
+                                        path: 'api-docs',
+                                        element: <TimeSelectorAPIDocs />,
+                                    },
+                                    {
+                                        title: 'playground',
+                                        path: 'playground',
+                                        element: <TimeSelectorPlaygroundComponent />,
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                    {
+                        title: 'Chart Underlay',
+                        path: 'chartunderlay/',
+                        element: <ComponentPreviewPage title={'Chart Underlay'} />,
+                        children: [
+                            {
+                                title: 'examples',
+                                path: 'examples',
+                                element: <ChartUnderlayExamples />,
+                            },
+                            {
+                                title: 'API Docs',
+                                path: 'api-docs',
+                                element: <ChartUnderlayAPIDocs />,
+                            },
+                            {
+                                title: 'playground',
+                                path: 'playground',
+                                element: <ChartUnderlayPlayground />,
+                            },
+                        ],
                     },
                 ],
             },
