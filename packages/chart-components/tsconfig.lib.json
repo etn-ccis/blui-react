@@ -11,7 +11,10 @@
         "jsx": "react",
         "lib": ["es2020", "dom"],
         "esModuleInterop": true,
-        "skipLibCheck": true
+        "skipLibCheck": true,
+        "paths": {
+            "@brightlayer-ui/react-components": ["../component-library/dist/index.d.ts"]
+        }
     },
     "include": ["src/**/*"],
     "exclude": ["node_modules", "dist"]
