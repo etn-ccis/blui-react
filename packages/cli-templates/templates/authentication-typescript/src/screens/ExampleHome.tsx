@@ -133,7 +133,6 @@ export const ExampleHome: React.FC<React.PropsWithChildren> = () => {
                                     </Select>
                                 </FormControl>
                                 <UserMenu
-                                    MenuProps={{ MenuListProps: {} }}
                                     avatar={<Avatar>AV</Avatar>}
                                     onOpen={(): void => {}}
                                     onClose={(): void => {}}
