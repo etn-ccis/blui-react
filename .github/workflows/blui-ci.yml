@@ -935,7 +935,7 @@ jobs:
     build_chart_components:
         runs-on: ubuntu-latest
         name: Build Chart Components
-        needs: [prettier_lint, test_chart_components]
+        needs: [prettier_lint, test_chart_components, build_component_library]
 
         strategy:
           matrix:
@@ -953,6 +953,11 @@ jobs:
           - name: Install dependencies
             run: pnpm install
             working-directory: packages/chart-components
+          - name: Download built component library
+            uses: actions/download-artifact@v4
+            with:
+              name: dist-component-library
+              path: packages/component-library/dist
           - name: Build Chart Components
             run: pnpm build
             working-directory: packages/chart-components
