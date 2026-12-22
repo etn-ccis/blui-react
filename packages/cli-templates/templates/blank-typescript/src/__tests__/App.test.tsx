@@ -15,4 +15,6 @@ test('renders welcome text', () => {
     );
     const bluiText = screen.getByText(/Welcome to Brightlayer/i);
     expect(bluiText).toBeInTheDocument();
+    expect(bluiText.tagName).toBe('P');
+    expect(bluiText).toHaveStyle({ marginBottom: '16px' });
 });
