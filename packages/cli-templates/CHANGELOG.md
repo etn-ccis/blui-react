@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.0.0 (Unreleased)
+
+### Changed
+
+- Upgraded to MUI 9.
+- Upgraded to the latest @brightlayer-ui packages.
+
 ## v2.0.3 (Unreleased)
 
 ### Changed
