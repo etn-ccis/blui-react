@@ -6,6 +6,9 @@ import viteTsconfigPaths from 'vite-tsconfig-paths';
 export default defineConfig({
     // depending on your application, base can also be "/"
     base: '/',
+    resolve: {
+        dedupe: ['@brightlayer-ui/react-components'],
+    },
     plugins: [react(), viteTsconfigPaths()],
     server: {
         // this ensures that the browser opens upon server start
