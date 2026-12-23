@@ -118,7 +118,7 @@ export const ScorecardPlaceholder = (props: { animation: 'pulse' | 'wave' }): JS
                     </Row>
                 </Row>
             </CardContent>
-            <Divider light />
+            <Divider sx={{ opacity: 0.6 }} />
             <StyledCardActions>
                 <Typography variant={'subtitle1'}>View Location</Typography>
                 <Spacer />

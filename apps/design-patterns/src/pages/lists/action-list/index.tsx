@@ -175,9 +175,11 @@ export const ActionList = (): JSX.Element => {
                 anchorEl={menuPosition}
                 open={Boolean(menuPosition)}
                 onClose={onMenuClose}
-                PaperProps={{
-                    style: {
-                        width: 200,
+                slotProps={{
+                    paper: {
+                        style: {
+                            width: 200,
+                        },
                     },
                 }}
             >

@@ -58,8 +58,10 @@ export const DeviceEdit = (props: DialogProps): JSX.Element => {
         <Dialog
             open={open}
             onClose={onClose}
-            PaperProps={{
-                component: DialogPaper,
+            slotProps={{
+                paper: {
+                    component: DialogPaper,
+                },
             }}
         >
             <DialogTitleStyled>Device</DialogTitleStyled>

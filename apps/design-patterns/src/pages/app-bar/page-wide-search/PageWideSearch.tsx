@@ -179,28 +179,30 @@ export const PageWideSearch = (): JSX.Element => {
                                     variant="outlined"
                                     value={searchTerm}
                                     onChange={onSearchTermChange}
-                                    InputProps={{
-                                        startAdornment: (
-                                            <Search
-                                                style={{
-                                                    marginRight: theme.spacing(4),
-                                                    color: theme.palette.text.secondary,
-                                                }}
-                                            />
-                                        ),
-                                        endAdornment: searchTerm.length > 0 && (
-                                            <Close
-                                                onClick={(): void => {
-                                                    setSearchTerm('');
-                                                    search('');
-                                                }}
-                                                style={{
-                                                    cursor: 'pointer',
-                                                    color: theme.palette.text.secondary,
-                                                    marginLeft: theme.spacing(1),
-                                                }}
-                                            />
-                                        ),
+                                    slotProps={{
+                                        input: {
+                                            startAdornment: (
+                                                <Search
+                                                    style={{
+                                                        marginRight: theme.spacing(4),
+                                                        color: theme.palette.text.secondary,
+                                                    }}
+                                                />
+                                            ),
+                                            endAdornment: searchTerm.length > 0 && (
+                                                <Close
+                                                    onClick={(): void => {
+                                                        setSearchTerm('');
+                                                        search('');
+                                                    }}
+                                                    style={{
+                                                        cursor: 'pointer',
+                                                        color: theme.palette.text.secondary,
+                                                        marginLeft: theme.spacing(1),
+                                                    }}
+                                                />
+                                            ),
+                                        },
                                     }}
                                     style={{ width: '100%' }}
                                 />
@@ -220,15 +222,17 @@ export const PageWideSearch = (): JSX.Element => {
                             variant="standard"
                             value={searchTerm}
                             onChange={onSearchTermChange}
-                            InputProps={{
-                                startAdornment: (
-                                    <Search
-                                        style={{
-                                            color: theme.palette.text.secondary,
-                                            marginRight: theme.spacing(1),
-                                        }}
-                                    />
-                                ),
+                            slotProps={{
+                                input: {
+                                    startAdornment: (
+                                        <Search
+                                            style={{
+                                                color: theme.palette.text.secondary,
+                                                marginRight: theme.spacing(1),
+                                            }}
+                                        />
+                                    ),
+                                },
                             }}
                         />
                     </DesktopSearchContainer>
