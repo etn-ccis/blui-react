@@ -179,9 +179,11 @@ export const PhoneNumberFormatValidation = (): JSX.Element => {
                         onChange={onPhoneNumberChange}
                         variant={'filled'}
                         data-cy={'phone-input'}
-                        inputProps={{
-                            inputMode: 'numeric',
-                            maxLength: getMaxLength(),
+                        slotProps={{
+                            htmlInput: {
+                                inputMode: 'numeric',
+                                maxLength: getMaxLength(),
+                            },
                         }}
                         onFocus={(): void => {
                             setBlurred(false);

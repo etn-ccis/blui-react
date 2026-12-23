@@ -19,7 +19,7 @@ import {
     Typography,
     useMediaQuery,
 } from '@mui/material';
-import { ContactMail, HelpOutline, LocationOn, Menu } from '@mui/icons-material';
+import { ContactMail, HelpOutlined, LocationOn, Menu } from '@mui/icons-material';
 import { useTheme, styled } from '@mui/material/styles';
 import { useDispatch } from 'react-redux';
 import { TOGGLE_DRAWER } from '../../../redux/actions';
@@ -300,11 +300,13 @@ export const SectionedFormValidation = (): JSX.Element => {
                             label={'Name'}
                             variant={'filled'}
                             onChange={(e): void => setName(e.target.value)}
-                            inputProps={{ maxLength: MAX_CHARS_LIMIT }}
+                            slotProps={{
+                                htmlInput: { maxLength: MAX_CHARS_LIMIT },
+                                inputLabel: { required: false },
+                            }}
                             helperText={characterLimitsHelperText}
                             error={showRequiredError && !name}
                             inputRef={nameRef}
-                            InputLabelProps={{ required: false }}
                             id={'name-field'}
                         />
                     </div>
@@ -331,7 +333,7 @@ export const SectionedFormValidation = (): JSX.Element => {
                             <>
                                 <FormControlLabel control={<Checkbox name={'checkedC'} />} label={bluiProtection} />
                                 <Tooltip arrow title={bluiProtectionDescription} placement={'top'}>
-                                    <HelpOutline style={{ color: theme.palette.text.disabled }} />
+                                    <HelpOutlined style={{ color: theme.palette.text.disabled }} />
                                 </Tooltip>
                             </>
                         )}
@@ -385,7 +387,7 @@ export const SectionedFormValidation = (): JSX.Element => {
                             onChange={(e): void => setAddress(e.target.value)}
                             error={showRequiredError && !address}
                             helperText={getRequiredHelperText(address)}
-                            InputLabelProps={{ required: false }}
+                            slotProps={{ inputLabel: { required: false } }}
                             id={'address-field'}
                         />
                     </FormLine>
@@ -406,7 +408,7 @@ export const SectionedFormValidation = (): JSX.Element => {
                             variant={'filled'}
                             error={showRequiredError && !city}
                             helperText={getRequiredHelperText(city)}
-                            InputLabelProps={{ required: false }}
+                            slotProps={{ inputLabel: { required: false } }}
                             onChange={(e): void => setCity(e.target.value)}
                             id={'city-field'}
                         />
@@ -440,7 +442,7 @@ export const SectionedFormValidation = (): JSX.Element => {
                                     setZip(e.target.value);
                                 }
                             }}
-                            InputLabelProps={{ required: false }}
+                            slotProps={{ inputLabel: { required: false } }}
                             error={showRequiredError && !zip}
                             helperText={getRequiredHelperText(zip)}
                             id={'zip-field'}
@@ -473,7 +475,7 @@ export const SectionedFormValidation = (): JSX.Element => {
                             onChange={(e): void => setFirstName(e.target.value)}
                             error={showRequiredError && !firstName}
                             helperText={getRequiredHelperText(firstName)}
-                            InputLabelProps={{ required: false }}
+                            slotProps={{ inputLabel: { required: false } }}
                             id={'first-name-field'}
                         />
                         <LastNameFormField
@@ -491,7 +493,7 @@ export const SectionedFormValidation = (): JSX.Element => {
                             value={email}
                             label={'Email'}
                             variant={'filled'}
-                            InputLabelProps={{ required: false }}
+                            slotProps={{ inputLabel: { required: false } }}
                             error={(showRequiredError && Boolean(emailError)) || (showRequiredError && !email)}
                             helperText={getEmailHelperText(email)}
                             onChange={onEmailChange}

@@ -331,18 +331,20 @@ export const PasswordFormValidation = (): JSX.Element => {
                                 required
                                 fullWidth
                                 variant={'filled'}
-                                InputProps={{
-                                    endAdornment: (
-                                        <InputAdornment position={'end'}>
-                                            <VisibilityToggle
-                                                onClick={(): void => setShowCurrentPassword(!showCurrentPassword)}
-                                                size="large"
-                                            >
-                                                {showCurrentPassword && <Visibility />}
-                                                {!showCurrentPassword && <VisibilityOff />}
-                                            </VisibilityToggle>
-                                        </InputAdornment>
-                                    ),
+                                slotProps={{
+                                    input: {
+                                        endAdornment: (
+                                            <InputAdornment position={'end'}>
+                                                <VisibilityToggle
+                                                    onClick={(): void => setShowCurrentPassword(!showCurrentPassword)}
+                                                    size="large"
+                                                >
+                                                    {showCurrentPassword && <Visibility />}
+                                                    {!showCurrentPassword && <VisibilityOff />}
+                                                </VisibilityToggle>
+                                            </InputAdornment>
+                                        ),
+                                    },
                                 }}
                             />
 
@@ -357,18 +359,20 @@ export const PasswordFormValidation = (): JSX.Element => {
                                 required
                                 fullWidth
                                 variant={'filled'}
-                                InputProps={{
-                                    endAdornment: (
-                                        <InputAdornment position={'end'}>
-                                            <VisibilityToggle
-                                                onClick={(): void => setShowNewPassword(!showNewPassword)}
-                                                size="large"
-                                            >
-                                                {showNewPassword && <Visibility />}
-                                                {!showNewPassword && <VisibilityOff />}
-                                            </VisibilityToggle>
-                                        </InputAdornment>
-                                    ),
+                                slotProps={{
+                                    input: {
+                                        endAdornment: (
+                                            <InputAdornment position={'end'}>
+                                                <VisibilityToggle
+                                                    onClick={(): void => setShowNewPassword(!showNewPassword)}
+                                                    size="large"
+                                                >
+                                                    {showNewPassword && <Visibility />}
+                                                    {!showNewPassword && <VisibilityOff />}
+                                                </VisibilityToggle>
+                                            </InputAdornment>
+                                        ),
+                                    },
                                 }}
                             />
 
@@ -437,18 +441,20 @@ export const PasswordFormValidation = (): JSX.Element => {
                                 required
                                 fullWidth
                                 variant={'filled'}
-                                InputProps={{
-                                    endAdornment: (
-                                        <InputAdornment position={'end'}>
-                                            <VisibilityToggle
-                                                onClick={(): void => setShowConfirmPassword(!showConfirmPassword)}
-                                                size="large"
-                                            >
-                                                {showConfirmPassword && <Visibility />}
-                                                {!showConfirmPassword && <VisibilityOff />}
-                                            </VisibilityToggle>
-                                        </InputAdornment>
-                                    ),
+                                slotProps={{
+                                    input: {
+                                        endAdornment: (
+                                            <InputAdornment position={'end'}>
+                                                <VisibilityToggle
+                                                    onClick={(): void => setShowConfirmPassword(!showConfirmPassword)}
+                                                    size="large"
+                                                >
+                                                    {showConfirmPassword && <Visibility />}
+                                                    {!showConfirmPassword && <VisibilityOff />}
+                                                </VisibilityToggle>
+                                            </InputAdornment>
+                                        ),
+                                    },
                                 }}
                             />
                         </form>

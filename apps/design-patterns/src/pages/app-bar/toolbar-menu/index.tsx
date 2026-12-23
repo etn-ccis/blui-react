@@ -144,9 +144,11 @@ export const BluiToolbarMenu = (): JSX.Element => {
                                                 transitionDuration={250}
                                                 open={showMenu}
                                                 onClose={(): void => setShowMenu(false)}
-                                                PaperProps={{
-                                                    sx: {
-                                                        marginTop: theme.spacing(1),
+                                                slotProps={{
+                                                    paper: {
+                                                        sx: {
+                                                            marginTop: theme.spacing(1),
+                                                        },
                                                     },
                                                 }}
                                             >

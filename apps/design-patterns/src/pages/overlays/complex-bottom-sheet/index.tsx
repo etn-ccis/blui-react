@@ -292,8 +292,12 @@ export const ComplexBottomSheet = (): JSX.Element => {
 
                     {!isMobile && <Divider />}
                     <Box
-                        boxShadow={isMobile ? 8 : 0}
-                        sx={{ position: 'sticky', bottom: 0, background: Colors.white[50] }}
+                        sx={{
+                            boxShadow: isMobile ? 8 : 0,
+                            position: 'sticky',
+                            bottom: 0,
+                            background: Colors.white[50],
+                        }}
                     >
                         <InfoListItem
                             data-cy="btm-sheet-cancel"

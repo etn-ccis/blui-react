@@ -30,6 +30,8 @@ describe('Dynamic stepper', () => {
             </ThemeProvider>
         );
 
-        expect(screen.getAllByRole('button', { name: /step/i })).toHaveLength(3);
+        expect(screen.getByRole('tab', { name: /choose an action/i })).toBeInTheDocument();
+        expect(screen.getByRole('tab', { name: /add a step/i })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: /done/i })).toBeInTheDocument();
     });
 });
