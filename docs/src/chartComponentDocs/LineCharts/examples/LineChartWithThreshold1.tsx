@@ -27,7 +27,7 @@ export const LineChartWithThreshold1 = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" dataLine="3,4,5" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/LineCharts/examples/LineChartWithThreshold1Example.tsx"
+            url="chartComponentDocs/LineCharts/examples/LineChartWithThreshold1Example.tsx"
         />
     </Box>
 );

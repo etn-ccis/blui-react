@@ -3,12 +3,12 @@ import { VerticalUnderlay } from '../examples/VerticalUnderlay';
 
 ## Chart Underlay
 
-The `<ChartUnderlay>` component overlays a chart's plot area with threshold-based zones, dividing it into three regions using two threshold values. Each zone can display its own icon and color to help users quickly identify normal, warning, and critical ranges. It supports both `horizontal` and `vertical` orientations, making it suitable for use with line charts and bar charts.
+The `<ChartUnderlay>` component shades threshold bands behind the plot. Each entry defines a band up to its boundary and can supply its own icon and color. To show three bands, provide three entries, including the final band's upper boundary. Both `horizontal` and `vertical` orientations are supported.
 
 ## Horizontal Underlay with Line Chart
 
 <HorizontalUnderlay />
 
-## Vertical Underlay with Bar Chart
+## Vertical Underlay with Line Chart
 
 <VerticalUnderlay />

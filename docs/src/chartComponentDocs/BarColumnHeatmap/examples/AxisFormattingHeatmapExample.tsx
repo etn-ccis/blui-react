@@ -48,7 +48,7 @@ export const AxisFormattingHeatmapExample = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/BarColumnHeatmap/examples/AxisFormattingHeatmapExample.tsx"
+            url="chartComponentDocs/BarColumnHeatmap/examples/AxisFormattingHeatmapExample.tsx"
         />
     </Box>
 );

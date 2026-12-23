@@ -18,7 +18,7 @@ export const DynamicDataSelector = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/DataGranularity/examples/DataManipulationExample.tsx"
+            url="chartComponentDocs/DataGranularity/examples/DataManipulationExample.tsx"
         />
     </Box>
 );

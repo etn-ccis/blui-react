@@ -50,7 +50,7 @@ export const ResponsiveCalendarHeatmapExample = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/CalendarHeatmap/examples/ResponsiveCalendarHeatmapExample.tsx"
+            url="chartComponentDocs/CalendarHeatmap/examples/ResponsiveCalendarHeatmapExample.tsx"
         />
     </Box>
 );

@@ -15,7 +15,7 @@ export const EmptyStateGaugeChart = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" dataLine="6-8" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/GaugeCharts/examples/EmptyStateGaugeChartExample.tsx"
+            url="chartComponentDocs/GaugeCharts/examples/EmptyStateGaugeChartExample.tsx"
         />
     </Box>
 );

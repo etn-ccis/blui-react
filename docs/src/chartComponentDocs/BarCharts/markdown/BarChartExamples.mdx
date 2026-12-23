@@ -33,7 +33,7 @@ export const BarChartExamples = ({ section }) => {
 
   return (
     <>
-      <h2 id="Simple_Bar_Chart">Data Setup and Structure</h2>
+      <h2 id="Data_Setup">Data Setup and Structure</h2>
       <p>All of these charting components require a dataset to graph your data. To ensure the components render correctly, you need to structure your JSON data in a certain format:</p>
       <DataBarChart />
       <p>Here is an example of a dataset that contains an array of objects where each object represents a data point. Each object includes a <strong>name</strong> property for the category label (e.g., days of the week) and key-value pairs for the data values (e.g., <code>Battery</code>, <code>EV Charger</code>).</p>
@@ -79,8 +79,7 @@ export const BarChartExamples = ({ section }) => {
       <VerticalBarChartWithVerticalUnderlay />
 
       <h2 id="Empty_State_Bar_Chart">Empty State Bar Chart</h2>
-      <p>When no data is available, you can display custom content using the <code>emptyStateContent</code> prop. This provides a better user experience by showing a meaningful message instead of a blank chart.</p>
-      <EmptyStateBarChart />
+      <p>When no data is available, use <code>emptyStateProps</code> to customize the empty-state message and icon.</p>
 
       <h2 id="Bar_Chart_with_Full_Configuration">Bar Chart with Full Configuration</h2>
       <p>The Bar Chart with Full configuration includes most features available in BrightLayer Charts.</p>

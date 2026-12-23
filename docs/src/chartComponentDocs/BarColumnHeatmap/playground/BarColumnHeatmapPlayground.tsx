@@ -383,7 +383,8 @@ const generateSnippet: CodeSnippetFunction = (data) =>
     ${data.showEmptyState ? `data={[]}` : 'data={barColumnHeatmapData}'}
     xAxisLabels={heatmapDays}
     yAxisLabels={heatmapHours}
-    xAxisLabelFormatter={(day) => day.charAt(0)}
+    xAxisLabelFormatter={(label) => ${data.xAxisLabelFormatter === 'two-letters' ? 'label.slice(0, 2)' : data.xAxisLabelFormatter === 'full' ? 'label' : 'label.charAt(0)'}}
+    ${data.yAxisLabelFormatter === 'number-with-unit' ? 'yAxisLabelFormatter={(label) => `${label} hrs`}' : ''}
     ${data.legendBoundaryPreset === 'none' ? `legendCount={${data.legendCount ?? 4}}` : data.legendBoundaryPreset === 'six-segments' ? `legendBoundaries={[300, 600, 900, 1200, 1600]}` : `legendBoundaries={[400, 800, 1200]}`}
     ${data.tooltip !== false ? `tooltipValueLabel="${data.tooltipValueLabel || 'Power'}"` : ''}
     ${data.color ? `color="${data.color}"` : ''}

@@ -1,4 +1,4 @@
-import type { CalendarHeatmapDataPoint } from '@blui-community/bl-charts-components';
+import type { CalendarHeatmapDataPoint } from '@brightlayer-ui/chart-components';
 
 export const calendarHeatmapYear = 2026;
 

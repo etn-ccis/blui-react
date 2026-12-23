@@ -51,7 +51,7 @@ export const HorizontalUnderlay = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/DataGranularity/examples/HorizontalUnderlayExample.tsx"
+            url="chartComponentDocs/DataGranularity/examples/HorizontalUnderlayExample.tsx"
         />
     </Box>
 );

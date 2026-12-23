@@ -50,7 +50,7 @@ export const AxisFormattingCalendarHeatmapExample = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/CalendarHeatmap/examples/AxisFormattingCalendarHeatmapExample.tsx"
+            url="chartComponentDocs/CalendarHeatmap/examples/AxisFormattingCalendarHeatmapExample.tsx"
         />
     </Box>
 );

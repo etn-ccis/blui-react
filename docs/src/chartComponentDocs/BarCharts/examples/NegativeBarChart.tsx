@@ -30,7 +30,7 @@ export const NegativeBarChart = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" dataLine="1-20" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/BarCharts/examples/NegativeBarChartExample.tsx"
+            url="chartComponentDocs/BarCharts/examples/NegativeBarChartExample.tsx"
         />
     </Box>
 );

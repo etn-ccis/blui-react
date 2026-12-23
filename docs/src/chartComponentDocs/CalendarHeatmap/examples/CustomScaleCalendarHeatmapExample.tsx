@@ -39,7 +39,7 @@ export const CustomScaleCalendarHeatmapExample = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/CalendarHeatmap/examples/CustomScaleCalendarHeatmapExample.tsx"
+            url="chartComponentDocs/CalendarHeatmap/examples/CustomScaleCalendarHeatmapExample.tsx"
         />
     </Box>
 );

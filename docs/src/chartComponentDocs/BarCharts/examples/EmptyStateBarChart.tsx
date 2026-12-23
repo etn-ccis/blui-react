@@ -17,7 +17,7 @@ export const EmptyStateBarChart = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" dataLine="5-14" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/BarCharts/examples/EmptyStateBarChartExample.tsx"
+            url="chartComponentDocs/BarCharts/examples/EmptyStateBarChartExample.tsx"
         />
     </Box>
 );

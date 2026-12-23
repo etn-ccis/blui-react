@@ -361,9 +361,9 @@ const generateSnippet: CodeSnippetFunction = (data) => {
     const thresholdsSnippet =
         playgroundData.isThreshold && playgroundData.threshold !== undefined && Number(playgroundData.threshold) !== 0
             ? `
-    thresholds=[
+    thresholds=[{
       { ifAbove: ${Number(playgroundData.threshold)} }
-    ]`
+    }]`
             : '';
 
     const yReferenceLinesSnippet =

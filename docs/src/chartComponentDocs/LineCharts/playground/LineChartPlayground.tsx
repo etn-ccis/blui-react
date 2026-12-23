@@ -796,23 +796,7 @@ const generateSnippet: CodeSnippetFunction = (data) => {
     const predictiveSnippet = `
   <LineChart 
     type="predictive"
-    data={[
-        {
-            name: "Electric_Grid",
-            measured: [
-                { x: "00:00", y: 100 },
-                { x: "06:00", y: 105 },
-                { x: "12:00", y: 140 },
-                { x: "18:00", y: 150 },
-            ],
-            forecast: [
-                { x: "18:00", y: 150 },
-                { x: "20:00", y: 165 },
-                { x: "24:00", y: 110 },
-            ],
-        },
-        // ...EV Chargers, Solar Panels, xStorage, Other Loads
-    ]}
+    data={${JSON.stringify(predictiveData, null, 4)}}
     xAxisKey="x"
     yAxisKey="y"
     yAxisUnit="kW"

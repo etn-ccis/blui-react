@@ -23,7 +23,7 @@ export const StackedLineBarComposedChart = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" dataLine="5-7" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/LineBarComposedCharts/examples/StackedLineBarComposedChartExample.tsx"
+            url="chartComponentDocs/LineBarComposedCharts/examples/StackedLineBarComposedChartExample.tsx"
         />
     </Box>
 );

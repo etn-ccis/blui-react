@@ -42,7 +42,7 @@ export const EmptyStateCalendarHeatmapExample = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/CalendarHeatmap/examples/EmptyStateCalendarHeatmapExample.tsx"
+            url="chartComponentDocs/CalendarHeatmap/examples/EmptyStateCalendarHeatmapExample.tsx"
         />
     </Box>
 );

@@ -35,7 +35,7 @@ export const GradientCalendarHeatmapExample = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/CalendarHeatmap/examples/GradientCalendarHeatmapExample.tsx"
+            url="chartComponentDocs/CalendarHeatmap/examples/GradientCalendarHeatmapExample.tsx"
         />
     </Box>
 );

@@ -51,7 +51,7 @@ export const GaugeChartWithThreshold = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" dataLine="8-13,20" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/GaugeCharts/examples/GaugeChartWithThresholdExample.tsx"
+            url="chartComponentDocs/GaugeCharts/examples/GaugeChartWithThresholdExample.tsx"
         />
     </Box>
 );

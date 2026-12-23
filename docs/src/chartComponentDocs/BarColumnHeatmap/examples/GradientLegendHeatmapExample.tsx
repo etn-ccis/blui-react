@@ -38,7 +38,7 @@ export const GradientLegendHeatmapExample = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/BarColumnHeatmap/examples/GradientLegendHeatmapExample.tsx"
+            url="chartComponentDocs/BarColumnHeatmap/examples/GradientLegendHeatmapExample.tsx"
         />
     </Box>
 );

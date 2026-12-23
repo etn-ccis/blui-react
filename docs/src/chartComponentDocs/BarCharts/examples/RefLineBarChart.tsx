@@ -24,7 +24,7 @@ export const RefLineBarChart = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" dataLine="7-10" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/BarCharts/examples/RefLineBarChartExample.tsx"
+            url="chartComponentDocs/BarCharts/examples/RefLineBarChartExample.tsx"
         />
     </Box>
 );

@@ -22,7 +22,7 @@ export const SimpleBarChart = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" dataLine="2-7" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/BarCharts/examples/SimpleBarChartExample.tsx"
+            url="chartComponentDocs/BarCharts/examples/SimpleBarChartExample.tsx"
         />
     </Box>
 );

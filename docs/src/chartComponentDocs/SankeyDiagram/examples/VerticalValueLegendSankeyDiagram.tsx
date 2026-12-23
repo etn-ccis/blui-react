@@ -20,7 +20,7 @@ export const VerticalValueLegendSankeyDiagram = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/SankeyDiagram/examples/VerticalValueLegendSankeyDiagramExample.tsx"
+            url="chartComponentDocs/SankeyDiagram/examples/VerticalValueLegendSankeyDiagramExample.tsx"
         />
     </Box>
 );

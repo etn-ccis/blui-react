@@ -1,4 +1,4 @@
-import type { BarColumnHeatmapDataPoint } from '@blui-community/bl-charts-components';
+import type { BarColumnHeatmapDataPoint } from '@brightlayer-ui/chart-components';
 
 /** Full day names (unique cell identity + tooltip title). */
 export const heatmapDays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];

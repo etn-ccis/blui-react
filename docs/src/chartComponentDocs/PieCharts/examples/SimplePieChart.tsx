@@ -23,6 +23,6 @@ export const SimplePieChart = (): JSX.Element => (
             through the function props.
         </Box>
         <CodeBlock code={codeSnippet} language="jsx" dataLine="11" />
-        <CodeBlockActionButtonRow copyText={codeSnippet} url="componentDocs/PieCharts/chartCode/Piechart.jsx" />
+        <CodeBlockActionButtonRow copyText={codeSnippet} url="chartComponentDocs/PieCharts/chartCode/Piechart.jsx" />
     </Box>
 );

@@ -25,6 +25,9 @@ export const LineChart = (): JSX.Element => (
     <Box>
         <LineChartExample />
         <CodeBlock code={codeSnippet} language="jsx" dataLine="3,4,5" />
-        <CodeBlockActionButtonRow copyText={codeSnippet} url="componentDocs/LineCharts/examples/LineChartExample.tsx" />
+        <CodeBlockActionButtonRow
+            copyText={codeSnippet}
+            url="chartComponentDocs/LineCharts/examples/LineChartExample.tsx"
+        />
     </Box>
 );

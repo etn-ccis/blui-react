@@ -19,7 +19,7 @@ export const BarChartWithThresholdZones = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" dataLine="7" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/BarCharts/examples/BarChartWithThresholdZonesExample.tsx"
+            url="chartComponentDocs/BarCharts/examples/BarChartWithThresholdZonesExample.tsx"
         />
     </Box>
 );

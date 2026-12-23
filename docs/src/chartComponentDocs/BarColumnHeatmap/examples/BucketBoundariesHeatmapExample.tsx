@@ -32,7 +32,7 @@ export const BucketBoundariesHeatmapExample = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/BarColumnHeatmap/examples/BucketBoundariesHeatmapExample.tsx"
+            url="chartComponentDocs/BarColumnHeatmap/examples/BucketBoundariesHeatmapExample.tsx"
         />
     </Box>
 );

@@ -40,7 +40,7 @@ export const LegendColorsCalendarHeatmapExample = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/CalendarHeatmap/examples/LegendColorsCalendarHeatmapExample.tsx"
+            url="chartComponentDocs/CalendarHeatmap/examples/LegendColorsCalendarHeatmapExample.tsx"
         />
     </Box>
 );

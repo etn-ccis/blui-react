@@ -3,7 +3,7 @@ import Box from '@mui/material/Box';
 import { CodeBlock, CodeBlockActionButtonRow } from '../../../shared';
 import { CustomTooltipSankeyDiagramExample } from './CustomTooltipSankeyDiagramExample';
 
-const codeSnippet = `import { SankeyDiagram, LayoutNode, LayoutFlow } from '@blui-community/bl-charts-components';
+const codeSnippet = `import { SankeyDiagram } from '@brightlayer-ui/chart-components';
 
 // Minimal sub-components for node and flow hover states.
 // They receive the pre-computed viewport-safe position from the context
@@ -101,7 +101,7 @@ export const CustomTooltipSankeyDiagram = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" dataLine="82-92" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/SankeyDiagram/examples/CustomTooltipSankeyDiagramExample.tsx"
+            url="chartComponentDocs/SankeyDiagram/examples/CustomTooltipSankeyDiagramExample.tsx"
         />
     </Box>
 );

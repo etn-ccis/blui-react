@@ -11,7 +11,7 @@ export const TimeSelector = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/DataGranularity/examples/TimeSelectorExample.tsx"
+            url="chartComponentDocs/DataGranularity/examples/TimeSelectorExample.tsx"
         />
     </Box>
 );

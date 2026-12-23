@@ -27,7 +27,7 @@ export const SimpleLineBarComposedChart = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" dataLine="4-11" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/LineBarComposedCharts/examples/SimpleLineBarComposedChartExample.tsx"
+            url="chartComponentDocs/LineBarComposedCharts/examples/SimpleLineBarComposedChartExample.tsx"
         />
     </Box>
 );

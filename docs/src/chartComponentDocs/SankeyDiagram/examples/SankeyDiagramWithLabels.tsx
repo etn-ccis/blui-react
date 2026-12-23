@@ -21,7 +21,7 @@ export const SankeyDiagramWithLabels = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" dataLine="4" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/SankeyDiagram/examples/SankeyDiagramWithLabelsExample.tsx"
+            url="chartComponentDocs/SankeyDiagram/examples/SankeyDiagramWithLabelsExample.tsx"
         />
     </Box>
 );

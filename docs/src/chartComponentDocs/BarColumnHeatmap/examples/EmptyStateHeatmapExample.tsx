@@ -24,7 +24,7 @@ export const EmptyStateHeatmapExample = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/BarColumnHeatmap/examples/EmptyStateHeatmapExample.tsx"
+            url="chartComponentDocs/BarColumnHeatmap/examples/EmptyStateHeatmapExample.tsx"
         />
     </>
 );

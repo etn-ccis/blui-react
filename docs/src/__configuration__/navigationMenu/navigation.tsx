@@ -936,8 +936,8 @@ export const pageDefinitions: RouteConfig[] = [
         ],
     },
     {
-        title: 'Chart Components',
-        path: '/chart-components/',
+        title: 'Data Visualization',
+        path: '/data-visualization/',
         element: <Outlet />,
         pages: [
             {

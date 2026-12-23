@@ -68,7 +68,7 @@ export const MonthlyYearHeatmapExample = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/BarColumnHeatmap/examples/MonthlyYearHeatmapExample.tsx"
+            url="chartComponentDocs/BarColumnHeatmap/examples/MonthlyYearHeatmapExample.tsx"
         />
     </Box>
 );

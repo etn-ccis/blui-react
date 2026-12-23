@@ -23,7 +23,7 @@ export const HorizontalBarChart = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" dataLine="6" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/BarCharts/examples/HorizontalBarChartExample.tsx"
+            url="chartComponentDocs/BarCharts/examples/HorizontalBarChartExample.tsx"
         />
     </Box>
 );

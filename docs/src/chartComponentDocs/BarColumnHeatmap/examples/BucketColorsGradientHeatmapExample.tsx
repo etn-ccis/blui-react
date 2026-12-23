@@ -38,7 +38,7 @@ export const BucketColorsGradientHeatmapExample = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/BarColumnHeatmap/examples/BucketColorsGradientHeatmapExample.tsx"
+            url="chartComponentDocs/BarColumnHeatmap/examples/BucketColorsGradientHeatmapExample.tsx"
         />
     </Box>
 );

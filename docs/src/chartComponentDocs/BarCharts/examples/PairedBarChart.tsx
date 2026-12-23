@@ -28,7 +28,7 @@ export const PairedBarChart = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" dataLine="6-9" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/BarCharts/examples/PairedBarChartExample.tsx"
+            url="chartComponentDocs/BarCharts/examples/PairedBarChartExample.tsx"
         />
     </Box>
 );

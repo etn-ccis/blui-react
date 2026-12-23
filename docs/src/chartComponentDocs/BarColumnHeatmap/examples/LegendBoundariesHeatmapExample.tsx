@@ -32,7 +32,7 @@ export const LegendBoundariesHeatmapExample = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/BarColumnHeatmap/examples/LegendBoundariesHeatmapExample.tsx"
+            url="chartComponentDocs/BarColumnHeatmap/examples/LegendBoundariesHeatmapExample.tsx"
         />
     </Box>
 );

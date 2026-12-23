@@ -46,7 +46,7 @@ export const CustomTooltipHeatmapExample = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/BarColumnHeatmap/examples/CustomTooltipHeatmapExample.tsx"
+            url="chartComponentDocs/BarColumnHeatmap/examples/CustomTooltipHeatmapExample.tsx"
         />
     </Box>
 );

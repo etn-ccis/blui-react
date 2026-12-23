@@ -25,7 +25,7 @@ export const StackedBarChart = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" dataLine="6-9" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/BarCharts/examples/StackedBarChartExample.tsx"
+            url="chartComponentDocs/BarCharts/examples/StackedBarChartExample.tsx"
         />
     </Box>
 );

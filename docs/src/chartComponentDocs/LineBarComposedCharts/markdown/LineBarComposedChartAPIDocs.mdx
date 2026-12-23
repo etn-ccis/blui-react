@@ -92,10 +92,7 @@ The element passed to the `underlay` prop. It renders horizontal or vertical thr
 | Prop Name     | Description                                           | Type                           | Required | Default           |
 |---------------|-------------------------------------------------------|--------------------------------|----------|-------------------|
 | `orientation` | The direction of the threshold bands.                | `'horizontal'` \| `'vertical'` | Yes      |                   |
-| `thresholds`  | The two boundary values that define the three zones. | `Array<number \| string>`      | Yes      |                   |
-| `lowerIcon`   | Icon for the lowest/first (safe) zone.               | `JSX.Element`                  | No       | check-circle      |
-| `middleIcon`  | Icon for the middle (warning) zone.                  | `JSX.Element`                  | No       | warning triangle  |
-| `upperIcon`   | Icon for the highest/critical zone.                  | `JSX.Element`                  | No       | notification bell |
+| `thresholds`  | Optional threshold zones. Each entry defines a boundary and may specify a color and icon. | `Array<{ value: number \| string; color?: string; icon?: JSX.Element; iconColor?: string }>` | No | `[]` |
 
 ## Style Overrides
 

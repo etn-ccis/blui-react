@@ -32,7 +32,7 @@ export const BarColumnHeatmapExample = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/BarColumnHeatmap/examples/BarColumnHeatmapExample.tsx"
+            url="chartComponentDocs/BarColumnHeatmap/examples/BarColumnHeatmapExample.tsx"
         />
     </Box>
 );

@@ -38,7 +38,7 @@ export const CustomColorSankeyDiagram = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" dataLine="11-17" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/SankeyDiagram/examples/CustomColorSankeyDiagramExample.tsx"
+            url="chartComponentDocs/SankeyDiagram/examples/CustomColorSankeyDiagramExample.tsx"
         />
     </Box>
 );

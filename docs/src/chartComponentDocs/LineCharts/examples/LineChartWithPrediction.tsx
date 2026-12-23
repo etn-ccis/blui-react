@@ -85,7 +85,7 @@ export const LineChartWithPrediction = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" dataLine="3,4,5,6,7" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/LineCharts/examples/LineChartWithPredictionExample.tsx"
+            url="chartComponentDocs/LineCharts/examples/LineChartWithPredictionExample.tsx"
         />
     </Box>
 );

@@ -45,7 +45,7 @@ export const ResponsiveHeatmapExample = (): JSX.Element => (
         <CodeBlock code={codeSnippet} language="jsx" />
         <CodeBlockActionButtonRow
             copyText={codeSnippet}
-            url="componentDocs/BarColumnHeatmap/examples/ResponsiveHeatmapExample.tsx"
+            url="chartComponentDocs/BarColumnHeatmap/examples/ResponsiveHeatmapExample.tsx"
         />
     </Box>
 );
