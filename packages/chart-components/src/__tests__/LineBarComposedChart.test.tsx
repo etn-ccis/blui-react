@@ -21,7 +21,7 @@
  * so the assertions target the lightweight stub DOM (data-testid="recharts-*").
  */
 
-import React, { JSX } from 'react';
+import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { createTheme, ThemeProvider } from '@mui/material';
@@ -29,6 +29,7 @@ import { createTheme, ThemeProvider } from '@mui/material';
 import { LineBarComposedChart } from '../core/LineBarComposedChart/LineBarComposedChart';
 import { LineBarComposedChartProps } from '../core/LineBarComposedChart/types';
 import { ChartUnderlay } from '../components/ChartUnderlay/ChartUnderlay';
+import { chartMotion } from '../tokens';
 
 const theme = createTheme();
 
@@ -180,6 +181,34 @@ describe('LineBarComposedChart — legend types', () => {
         expect(screen.getByText('usage')).toBeInTheDocument();
         expect(screen.getByText('cost')).toBeInTheDocument();
         expect(screen.getByText('temperature')).toBeInTheDocument();
+    });
+
+    it('dims all bars on line legend hover and restores them on leave', () => {
+        const { container } = wrap(<LineBarComposedChart {...twoBarsOneLine} legendType="standard" />);
+        const bars = Array.from(container.querySelectorAll('[data-composed-series]'));
+        const usageBars = bars.filter((bar) => bar.getAttribute('data-composed-series') === '0');
+        const costBars = bars.filter((bar) => bar.getAttribute('data-composed-series') === '1');
+        const line = screen.getByTestId('recharts-line');
+        expect(usageBars.length).toBeGreaterThan(0);
+        expect(costBars.length).toBeGreaterThan(0);
+
+        fireEvent.mouseEnter(screen.getByText('temperature'));
+        bars.forEach((bar) => expect(bar).toHaveStyle({ opacity: String(chartMotion.hover.legend.unselectedOpacity) }));
+        expect(line).toHaveStyle({ opacity: '1' });
+
+        fireEvent.mouseLeave(screen.getByText('temperature'));
+        bars.forEach((bar) =>
+            expect(bar).not.toHaveStyle({ opacity: String(chartMotion.hover.legend.unselectedOpacity) })
+        );
+
+        fireEvent.mouseEnter(screen.getByText('usage'));
+        usageBars.forEach((bar) =>
+            expect(bar).not.toHaveStyle({ opacity: String(chartMotion.hover.legend.unselectedOpacity) })
+        );
+        costBars.forEach((bar) =>
+            expect(bar).toHaveStyle({ opacity: String(chartMotion.hover.legend.unselectedOpacity) })
+        );
+        expect(line).toHaveStyle({ opacity: String(chartMotion.hover.line.unselectedOpacity) });
     });
 
     it('updates series hover attributes without rerendering bars or lines', () => {
