@@ -1,6 +1,6 @@
 {
     "name": "@brightlayer-ui/chart-components",
-    "version": "2.1.0-alpha.0",
+    "version": "3.0.0-alpha.0",
     "type": "module",
     "description": "A collection of custom charting components from Brightlayer Charts",
     "main": "dist/index.js",
@@ -8,10 +8,6 @@
     "scripts": {
         "test": "jest --config jest.config.cjs --coverage",
         "build": "tsc --p tsconfig.lib.json",
-        "lint": "eslint \"src/**/**.{tsx,ts}\"",
-        "lint:fix": "eslint \"src/**/**.{tsx,ts}\" --fix",
-        "prettier": "prettier \"src/**/**.{ts,tsx,js,jsx,json,css,scss,html}\" --write",
-        "prettier:check": "prettier \"src/**/**.{ts,tsx,js,jsx,json,css,scss,html}\" --check",
         "publish:package": "set npm_config_yes=true && npx -p @brightlayer-ui/publish blui-publish",
         "figma:publish": "yarn figma connect publish",
         "figma:unpublish": "yarn figma connect unpublish"
@@ -24,7 +20,7 @@
         "clsx": "^2.1.1"
     },
     "peerDependencies": {
-        "@brightlayer-ui/react-components": "^8.0.4",
+        "@brightlayer-ui/react-components": "workspace:^",
         "@mui/icons-material": "^9.1.0",
         "@mui/material": "^9.1.0",
         "echarts": "^6.1.0",
@@ -36,7 +32,7 @@
     "devDependencies": {
         "@brightlayer-ui/eslint-config": "^4.0.1",
         "@brightlayer-ui/prettier-config": "^1.0.3",
-        "@brightlayer-ui/react-components": "^8.0.4",
+        "@brightlayer-ui/react-components": "workspace:^",
         "@emotion/react": "^11.14.0",
         "@emotion/styled": "^11.14.1",
         "@figma/code-connect": "^1.4.8",

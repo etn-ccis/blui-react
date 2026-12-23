@@ -133,14 +133,14 @@ export const NavigationDrawer: React.FC = () => {
                 }}
                 titleContent={
                     <Stack
-                        justifyContent={'center'}
                         sx={{
+                            justifyContent: 'center',
                             zIndex: 1,
                             px: 2,
                         }}
                     >
                         <Typography variant="subtitle1">Brightlayer User Interface</Typography>
-                        <Stack direction={'row'} alignItems={'center'} gap={1}>
+                        <Stack direction={'row'} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
                             <Typography variant={'body2'}>Developer Docs</Typography>
                             <Chip
                                 sx={{
