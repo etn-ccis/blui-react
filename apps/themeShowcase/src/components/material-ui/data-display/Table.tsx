@@ -113,7 +113,7 @@ const EnhancedTableHead = (props: EnhancedTableProps): JSX.Element => {
                         indeterminate={numSelected > 0 && numSelected < rowCount}
                         checked={rowCount > 0 && numSelected === rowCount}
                         onChange={onSelectAllClick}
-                        inputProps={{ 'aria-label': 'select all desserts' }}
+                        slotProps={{ input: { 'aria-label': 'select all desserts' } }}
                     />
                 </TableCell>
                 {headCells.map((headCell) => (
@@ -296,7 +296,7 @@ export const TableExample: React.FC = () => {
                                         <TableCell padding="checkbox">
                                             <Checkbox
                                                 checked={isItemSelected}
-                                                inputProps={{ 'aria-labelledby': labelId }}
+                                                slotProps={{ input: { 'aria-labelledby': labelId } }}
                                             />
                                         </TableCell>
                                         <TableCell component="th" id={labelId} scope="row">
