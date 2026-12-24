@@ -14,7 +14,7 @@
     "build:charts": "cd packages/chart-components && pnpm run build",
     "start:showcase": "pnpm install && pnpm build:components && pnpm build:charts && cd apps/showcase && pnpm install && pnpm start",
     "build:theme": "pnpm --filter @brightlayer-ui/react-themes build",
-    "start:ThemeShowcase": "pnpm install && pnpm --filter @brightlayer-ui/react-themes build && pnpm --filter react-showcase-demo start",
+    "start:ThemeShowcase": "pnpm install && pnpm --filter @brightlayer-ui/react-themes build && pnpm --dir apps/themeShowcase start",
     "build:workflow": "pnpm --filter @brightlayer-ui/react-auth-workflow build",
     "start:workflow:example": "pnpm install && pnpm --filter @brightlayer-ui/react-auth-workflow build && pnpm --filter example start",
     "start:workflow:example-vite": "pnpm install && pnpm --filter @brightlayer-ui/react-auth-workflow build && pnpm --filter vite-example start",
