@@ -38,7 +38,7 @@ export const SnackbarExample: React.FC = () => {
         setOpenError(true);
     };
 
-    const handleErrorClose = (event: React.SyntheticEvent | Event, reason?: string): void => {
+    const handleErrorClose = (event: React.SyntheticEvent | Event | null, reason?: string): void => {
         if (reason === 'clickaway') {
             return;
         }
@@ -49,7 +49,7 @@ export const SnackbarExample: React.FC = () => {
         setOpenWarning(true);
     };
 
-    const handleWarningClose = (event: React.SyntheticEvent | Event, reason?: string): void => {
+    const handleWarningClose = (event: React.SyntheticEvent | Event | null, reason?: string): void => {
         if (reason === 'clickaway') {
             return;
         }
@@ -60,7 +60,7 @@ export const SnackbarExample: React.FC = () => {
         setOpenInformation(true);
     };
 
-    const handleInformationClose = (event: React.SyntheticEvent | Event, reason?: string): void => {
+    const handleInformationClose = (event: React.SyntheticEvent | Event | null, reason?: string): void => {
         if (reason === 'clickaway') {
             return;
         }
@@ -71,7 +71,7 @@ export const SnackbarExample: React.FC = () => {
         setOpenSuccess(true);
     };
 
-    const handleSuccessClose = (event: React.SyntheticEvent | Event, reason?: string): void => {
+    const handleSuccessClose = (event: React.SyntheticEvent | Event | null, reason?: string): void => {
         if (reason === 'clickaway') {
             return;
         }
