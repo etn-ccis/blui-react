@@ -232,7 +232,7 @@ export const LineBarComposedChart: React.FC<LineBarComposedChartProps> = (props)
             ])
         ),
         ...Object.fromEntries(
-            bars.map((_, index) => [
+            legendPayload.map((_, index) => [
                 `&[data-hovered-series="${index}"] [data-composed-series]:not([data-composed-series="${index}"]), &[data-hovered-series="${index}"] [data-composed-legend-series]:not([data-composed-legend-series="${index}"])`,
                 { opacity: chartMotion.hover.legend.unselectedOpacity },
             ])
@@ -241,8 +241,8 @@ export const LineBarComposedChart: React.FC<LineBarComposedChartProps> = (props)
             lines.map((_, index) => {
                 const seriesIndex = bars.length + index;
                 return [
-                    `&[data-hovered-series="${seriesIndex}"] [data-composed-series], &[data-hovered-series="${seriesIndex}"] .line-series-${seriesIndex}, &[data-hovered-series="${seriesIndex}"] [data-composed-legend-series]:not([data-composed-legend-series="${seriesIndex}"])`,
-                    { opacity: chartMotion.hover.legend.unselectedOpacity },
+                    `&[data-hovered-series="${seriesIndex}"] .line-series-dot-${seriesIndex}, &[data-hovered-series="${seriesIndex}"] .line-series-${seriesIndex}`,
+                    { opacity: 1 },
                 ];
             })
         ),
@@ -250,7 +250,7 @@ export const LineBarComposedChart: React.FC<LineBarComposedChartProps> = (props)
             lines.map((_, index) => {
                 const seriesIndex = bars.length + index;
                 return [
-                    `&[data-hovered-series]:not([data-hovered-series="${seriesIndex}"]) .line-series-${seriesIndex}`,
+                    `&[data-hovered-series]:not([data-hovered-series="${seriesIndex}"]) .line-series-dot-${seriesIndex}, &[data-hovered-series]:not([data-hovered-series="${seriesIndex}"]) .line-series-${seriesIndex}`,
                     { opacity: chartMotion.hover.line.unselectedOpacity },
                 ];
             })
@@ -258,7 +258,7 @@ export const LineBarComposedChart: React.FC<LineBarComposedChartProps> = (props)
         ...Object.fromEntries(
             data.map((_, index) => [
                 `&[data-active-category="${index}"] [data-composed-category="${index}"]`,
-                { opacity: 0.7 },
+                { opacity: 1 },
             ])
         ),
     };
@@ -469,7 +469,7 @@ export const LineBarComposedChart: React.FC<LineBarComposedChartProps> = (props)
                         )}
                         {/* Render bars */}
                         {bars
-                            .filter((bar) => !disable.includes(bar.dataKey))
+                            ?.filter((bar) => !disable.includes(bar.dataKey))
                             .map((bar, barIndex, filteredBars) => {
                                 const originalIndex = bars.findIndex((b) => b.dataKey === bar.dataKey);
                                 const isTopOfStack = bar.stackId
@@ -582,7 +582,7 @@ export const LineBarComposedChart: React.FC<LineBarComposedChartProps> = (props)
                             })}
                         {/* Render lines */}
                         {lines
-                            .filter((line) => !disable.includes(line.dataKey))
+                            ?.filter((line) => !disable.includes(line.dataKey))
                             .map((line) => {
                                 const originalIndex = lines.findIndex((l) => l.dataKey === line.dataKey);
                                 const lineColor = getLineColor(line, originalIndex);
@@ -603,6 +603,7 @@ export const LineBarComposedChart: React.FC<LineBarComposedChartProps> = (props)
                                                 fill: theme.palette.background.paper,
                                                 stroke: lineColor,
                                                 strokeWidth: 2,
+                                                className: `line-series-dot-${seriesIndex}`,
                                             }
                                         }
                                         isAnimationActive={true}
@@ -614,6 +615,7 @@ export const LineBarComposedChart: React.FC<LineBarComposedChartProps> = (props)
                                             fill: theme.palette.background.paper,
                                             stroke: lineColor,
                                             strokeWidth: 2,
+                                            className: `line-series-dot-${seriesIndex}`,
                                             onMouseEnter: () => {
                                                 rootRef.current?.setAttribute('data-tooltip-active', 'true');
                                             },

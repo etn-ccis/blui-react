@@ -1,0 +1,93 @@
+import React, { useEffect } from 'react';
+import { SimpleBarChart } from '../examples/SimpleBarChart';
+import { HorizontalBarChart } from '../examples/HorizontalBarChart';
+import { PairedBarChart } from '../examples/PairedBarChart';
+import { StackedBarChart } from '../examples/StackedBarChart';
+import { RefLineBarChart } from '../examples/RefLineBarChart';
+import { FullConfigBarChart } from '../examples/FullConfigBarChart';
+import { DataBarChart } from '../examples/DataBarChart';
+import { BarChartWithThreshold } from '../examples/BarChartWithThreshold';
+import { BarChartWithUnderlay } from '../examples/BarChartWithUnderlay';
+import { HorizontalBarChartWithVerticalUnderlay } from '../examples/HorizontalBarChartWithVerticalUnderlay';
+import { VerticalBarChartWithVerticalUnderlay } from '../examples/VerticalBarChartWithVerticalUnderlay';
+import { EmptyStateBarChart } from '../examples/EmptyStateBarChart';
+import { NegativeBarChart } from '../examples/NegativeBarChart';
+
+export const BarChartExamples = ({ section }) => {
+
+  useEffect(() => {
+    if (section) {
+      const element = document.getElementById(section);
+      if (element) {
+        const headerOffset = 150;
+        const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+        const offsetPosition = elementPosition - headerOffset;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'instant'
+        });
+      }
+    }
+  }, [section]);
+
+  return (
+    <>
+      <h2 id="Data_Setup">Data Setup and Structure</h2>
+      <p>All of these charting components require a dataset to graph your data. To ensure the components render correctly, you need to structure your JSON data in a certain format:</p>
+      <DataBarChart />
+      <p>Here is an example of a dataset that contains an array of objects where each object represents a data point. Each object includes a <strong>name</strong> property for the category label (e.g., days of the week) and key-value pairs for the data values (e.g., <code>Battery</code>, <code>EV Charger</code>).</p>
+      
+      <h2 id="Simple_Bar_Chart">Simple Bar Chart</h2>
+      <p>The <code>&lt;Barchart&gt;</code> is used to compare discrete values across categories or ordered intervals such as time periods. Colors are used to represent different categories, while the height is used to represent the category values. The default bar chart component is a basic bar chart, coded and styled to Brightlayer Charts standards.</p>
+      <SimpleBarChart />
+
+      <h2 id="Horizontal_Bar_Chart">Horizontal Bar Chart</h2>
+      <p>The Horizontal Bar Chart displays bars extending horizontally, with categories on the Y-axis and values on the X-axis. This layout is useful when you have long category labels or want to emphasize comparison across categories.</p>
+      <HorizontalBarChart />
+
+      <h2 id="Negative_Bar_Chart">Negative Bar Chart</h2>
+      <p>This variant demonstrates a dataset with both positive and negative values. Bars automatically render above or below the zero baseline based on each value.</p>
+      <NegativeBarChart />
+
+      <h2 id="Paired_Bar_Chart">Paired Bar Chart</h2>
+      <p>This variant features two sets of data with no negative values, with the <code>bars</code> placed side by side, emphasizing category-by-category contrast. It retains all the features of the Simple Bar.</p>
+      <PairedBarChart />
+
+      <h2 id="Stacked_Bar_Chart">Stacked Bar Chart</h2>
+      <p>This variant shows two sets of data stacked vertically, with no negative values. It compares totals across categories while showing each segment's contribution. Note that in the Stacked Bar Chart, only the top bar has a corner radius. It retains all the features of the Simple Bar.</p>
+      <StackedBarChart />
+
+      <h2 id="Bar_Chart_with_Reference_Line">Bar Chart with Reference Line</h2>
+      <p>Charts often need reference lines to indicate important values, such as the average or the current time. These reference lines can be placed on the X-axis, the Y-axis, or both.</p>
+      <RefLineBarChart />
+
+      <h2 id="Bar_Chart_with_Threshold">Bar Chart with Threshold</h2>
+      <p>The Threshold variant evaluates whether each bar category meets, exceeds, or falls below a target value. In the example, the portion of each <code>bar</code> at or above the configured <code>thresholds</code> entry is automatically colored with that entry&apos;s <code>color</code>, or with the default danger color when <code>color</code> is omitted. When <code>underlay</code> is not provided, each numeric threshold also renders a threshold reference line.</p>
+      <BarChartWithThreshold />
+
+      <h2 id="Bar_Chart_with_Underlay">Bar Chart with Underlay</h2>
+      <p>This variant demonstrates a Bar Chart with <code>underlay</code>. Colored background bands represent predefined operating ranges, allowing users to quickly understand whether values fall within normal, warning, or critical thresholds.</p>
+      <BarChartWithUnderlay />
+
+      <h2 id="Horizontal_Bar_Chart_with_Vertical_Underlay">Horizontal Bar Chart with Vertical Underlay</h2>
+      <p>This variant keeps the chart in <code>orientation=&quot;horizontal&quot;</code> while setting <code>ChartUnderlay</code> to <code>orientation=&quot;vertical&quot;</code>.</p>
+      <HorizontalBarChartWithVerticalUnderlay />
+
+      <h2 id="Vertical_Bar_Chart_with_Vertical_Underlay">Vertical Bar Chart with Vertical Underlay</h2>
+      <p>This variant sets both <code>BarChart</code> and <code>ChartUnderlay</code> to <code>orientation=&quot;vertical&quot;</code> so underlay zones are divided by category thresholds.</p>
+      <VerticalBarChartWithVerticalUnderlay />
+
+      <h2 id="Empty_State_Bar_Chart">Empty State Bar Chart</h2>
+      <p>When no data is available, use <code>emptyStateProps</code> to customize the empty-state message and icon.</p>
+
+      <h2 id="Bar_Chart_with_Full_Configuration">Bar Chart with Full Configuration</h2>
+      <p>The Bar Chart with Full configuration includes most features available in BrightLayer Charts.</p>
+      <FullConfigBarChart />
+    </>
+  );
+};
+
+export default BarChartExamples;
+
+
