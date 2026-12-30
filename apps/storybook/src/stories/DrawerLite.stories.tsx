@@ -75,7 +75,7 @@ export const BasicUsage: Story = {
 };
 
 export const WithMainDrawer: Story = {
-    render: () => {
+    render: function WithMainDrawerRender() {
         const [selectedNav, setSelectedNav] = useState('home');
         const [activeSubItem, setActiveSubItem] = useState('overview');
 
