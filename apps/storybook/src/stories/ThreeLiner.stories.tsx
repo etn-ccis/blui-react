@@ -173,9 +173,11 @@ export const WithinAppBar: Story = {
                         p: 2,
                     }}
                 >
-                    <Typography paragraph>Scroll down to see the Three Liner collapse within the App Bar.</Typography>
+                    <Typography component="p" sx={{ mb: 2 }}>
+                        Scroll down to see the Three Liner collapse within the App Bar.
+                    </Typography>
                     {Array.from({ length: 20 }, (_, i) => (
-                        <Typography key={i} paragraph>
+                        <Typography key={i} component="p" sx={{ mb: 2 }}>
                             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut
                             labore et dolore magna aliqua.
                         </Typography>

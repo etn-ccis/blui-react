@@ -7,7 +7,7 @@ import {
     Add,
     Devices,
     LocationOff,
-    HelpOutline,
+    HelpOutlineOutlined,
     ExpandMore,
     TrendingUp,
 } from '@mui/icons-material';
@@ -29,7 +29,7 @@ const meta = {
                 NotListedLocation: <NotListedLocation fontSize="inherit" />,
                 Devices: <Devices fontSize="inherit" />,
                 LocationOff: <LocationOff fontSize="inherit" />,
-                HelpOutline: <HelpOutline fontSize="inherit" />,
+                HelpOutline: <HelpOutlineOutlined fontSize="inherit" />,
                 TrendingUp: <TrendingUp fontSize="inherit" />,
             },
         },
