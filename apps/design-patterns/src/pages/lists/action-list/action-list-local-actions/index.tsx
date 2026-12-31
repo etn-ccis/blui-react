@@ -312,9 +312,11 @@ export const ActionListLocalActions = (): JSX.Element => {
                                                 <MoreVert />
                                             </IconButton>
                                             <Menu
-                                                PaperProps={{ sx: { width: 154 } }}
-                                                MenuListProps={{
-                                                    sx: { padding: 0, '& > *': { height: theme.spacing(6) } },
+                                                slotProps={{
+                                                    paper: { sx: { width: 154 } },
+                                                    list: {
+                                                        sx: { padding: 0, '& > *': { height: theme.spacing(6) } },
+                                                    },
                                                 }}
                                                 id="more-menu"
                                                 anchorEl={anchorEl}
@@ -349,7 +351,7 @@ export const ActionListLocalActions = (): JSX.Element => {
                         key={'Notifications'}
                         data-testid="accordion"
                         defaultExpanded={true}
-                        TransitionProps={{ in: true }}
+                        slotProps={{ transition: { in: true } }}
                     >
                         <AccordionSummaryRoot>
                             <Typography variant={'subtitle2'} color={'primary'}>
@@ -399,7 +401,7 @@ export const ActionListLocalActions = (): JSX.Element => {
                         key={'Locale'}
                         data-testid="accordion"
                         defaultExpanded={true}
-                        TransitionProps={{ in: true }}
+                        slotProps={{ transition: { in: true } }}
                         onChange={(event: any): void => {
                             event.preventDefault();
                         }}

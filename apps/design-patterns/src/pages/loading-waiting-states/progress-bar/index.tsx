@@ -17,7 +17,7 @@ import {
     useMediaQuery,
     useTheme,
 } from '@mui/material';
-import { Theme, createTheme, ThemeProvider, StyledEngineProvider, styled } from '@mui/material/styles';
+import { Theme, ThemeProvider, StyledEngineProvider, styled } from '@mui/material/styles';
 import * as BLUIThemes from '@brightlayer-ui/react-themes';
 import MenuIcon from '@mui/icons-material/Menu';
 import { Folder, Description, Publish } from '@mui/icons-material';
@@ -62,10 +62,6 @@ const UploadButtonContainer = styled('div')(({ theme }) => ({
     paddingBottom: theme.spacing(2),
 }));
 
-const FormControlStyled = styled(FormControl)(({ theme }) => ({
-    width: '100%',
-}));
-
 const RadioLabel = styled('div')({
     display: 'flex',
 });
@@ -95,17 +91,6 @@ const FormLabelStyled = styled(FormControlLabel)(({ theme }) => ({
 
 const ToolbarGutters = styled(Toolbar)(({ theme }) => ({
     padding: `0 ${theme.spacing(2)}`,
-}));
-
-const PlacementOfList = styled(List)(({ theme }) => ({
-    position: 'absolute',
-    bottom: theme.spacing(3),
-    right: theme.spacing(3),
-    [theme.breakpoints.down('sm')]: {
-        bottom: 0,
-        right: 0,
-        width: '100%',
-    },
 }));
 
 const FileUploadItem = styled('div')(({ theme }) => ({
@@ -228,7 +213,7 @@ export const ProgressBar = (): JSX.Element => {
                 </UploadButtonContainer>
                 <Card>
                     <CardContentStyled>
-                        <FormControlStyled component="fieldset">
+                        <FormControl component="fieldset" sx={{ width: '100%' }}>
                             <RadioGroup
                                 aria-label="folder"
                                 name="folder"
@@ -249,10 +234,24 @@ export const ProgressBar = (): JSX.Element => {
                                     />
                                 ))}
                             </RadioGroup>
-                        </FormControlStyled>
+                        </FormControl>
                     </CardContentStyled>
                 </Card>
-                <PlacementOfList data-cy={'list-content'} disablePadding component="nav">
+                <List
+                    data-cy={'list-content'}
+                    disablePadding
+                    component="nav"
+                    sx={{
+                        position: 'absolute',
+                        bottom: theme.spacing(3),
+                        right: theme.spacing(3),
+                        [theme.breakpoints.down('sm')]: {
+                            bottom: 0,
+                            right: 0,
+                            width: '100%',
+                        },
+                    }}
+                >
                     {fileUploadList.map((item): JSX.Element => (
                         <FileUploadItem key={item.id}>
                             <Snackbar
@@ -260,14 +259,14 @@ export const ProgressBar = (): JSX.Element => {
                                     root: {
                                         component: SnackbarRoot,
                                     },
+                                    transition: {
+                                        timeout: 300,
+                                        onExited: (): void => removeFileFromList(item.id),
+                                    },
                                 }}
                                 open={item.open}
                                 autoHideDuration={item.progress === 100 ? 3000 : null}
                                 onClose={(e, reason): void => markUploadComplete(item.id, item.status, reason)}
-                                TransitionProps={{
-                                    timeout: 300,
-                                    onExited: (): void => removeFileFromList(item.id),
-                                }}
                                 anchorOrigin={
                                     isMobile
                                         ? { vertical: 'bottom', horizontal: 'center' }
@@ -276,7 +275,7 @@ export const ProgressBar = (): JSX.Element => {
                             >
                                 <div>
                                     <StyledEngineProvider injectFirst>
-                                        <ThemeProvider theme={createTheme(BLUIThemes.blueDark)}>
+                                        <ThemeProvider theme={BLUIThemes.blueThemes} defaultMode="dark">
                                             <InfoListItem
                                                 data-cy={'upload-status-snackbar'}
                                                 style={{ boxShadow: theme.shadows[6] }}
@@ -302,7 +301,7 @@ export const ProgressBar = (): JSX.Element => {
                             </Snackbar>
                         </FileUploadItem>
                     ))}
-                </PlacementOfList>
+                </List>
             </Container>
         </div>
     );

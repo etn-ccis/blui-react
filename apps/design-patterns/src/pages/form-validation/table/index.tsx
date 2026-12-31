@@ -8,7 +8,6 @@ import {
     Table,
     TableBody,
     TableCell,
-    TableContainer,
     TableHead,
     TableRow,
     TextField,
@@ -38,13 +37,14 @@ const TextFieldRoot = styled(TextField)(({ theme }) => ({
     },
 }));
 
-const TableContainerStyled = styled(TableContainer)(({ theme }) => ({
+const TableContainerStyled = styled(Paper)(({ theme }) => ({
     maxWidth: 528,
     width: 'auto',
     marginTop: theme.spacing(4),
     marginLeft: theme.spacing(2),
     marginRight: theme.spacing(2),
     boxSizing: 'border-box',
+    overflowX: 'auto',
 }));
 
 const createData = (id: number, name: string, min: number, max: number): any => ({ id, name, min, max });
@@ -63,7 +63,7 @@ export const TableFormValidation = (): JSX.Element => {
     const smUp = useMediaQuery(theme.breakpoints.up('sm'));
 
     const getTable = (): JSX.Element => (
-        <TableContainerStyled component={Paper}>
+        <TableContainerStyled>
             <Table>
                 <TableHead>
                     <TableRow>

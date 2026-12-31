@@ -176,22 +176,24 @@ export const FixedLengthPasscodeValidation = (): JSX.Element => {
                         value={passcode}
                         onChange={onPasscodeChange}
                         variant={'filled'}
-                        inputProps={{
-                            inputMode: 'numeric',
-                            maxLength,
-                        }}
-                        InputProps={{
-                            endAdornment: (
-                                <InputAdornment position={'end'}>
-                                    {loading && (
-                                        <CircularProgress
-                                            data-cy={'loading-spinner'}
-                                            style={{ height: 24, width: 24 }}
-                                        />
-                                    )}
-                                    {success && <Done data-cy={'success'} style={{ color: Colors.green[500] }} />}
-                                </InputAdornment>
-                            ),
+                        slotProps={{
+                            htmlInput: {
+                                inputMode: 'numeric',
+                                maxLength,
+                            },
+                            input: {
+                                endAdornment: (
+                                    <InputAdornment position={'end'}>
+                                        {loading && (
+                                            <CircularProgress
+                                                data-cy={'loading-spinner'}
+                                                style={{ height: 24, width: 24 }}
+                                            />
+                                        )}
+                                        {success && <Done data-cy={'success'} style={{ color: Colors.green[500] }} />}
+                                    </InputAdornment>
+                                ),
+                            },
                         }}
                         onBlur={(): void => {
                             setBlurredDuringEntry(true);
