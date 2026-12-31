@@ -4,7 +4,7 @@
 
 ### Fixed
 
-- `<Drawer>` no longer fails when the theme does not define `palette.shadows`; it falls back to the Material UI shadow.
+- `<Drawer>` no longer fails when the theme does not define `palette.shadows`, it falls back to the Material UI shadow.
 
 ### Changed
 
