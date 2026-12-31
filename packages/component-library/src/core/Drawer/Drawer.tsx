@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback, useRef, forwardRef } from 'react';
-import { styled } from '@mui/material/styles';
+import { styled, Theme } from '@mui/material/styles';
 import MUIDrawer, { DrawerProps as MUIDrawerProps } from '@mui/material/Drawer';
 import { DrawerBodyProps } from './DrawerBody/DrawerBody';
 import { useDrawerLayout } from '../DrawerLayout/contexts/DrawerLayoutContextProvider';
@@ -91,6 +91,14 @@ export type DrawerProps = Omit<MUIDrawerProps, 'translate' | 'variant'> &
     };
 export type DrawerComponentProps = DrawerProps; // alias
 
+// Uses the Brightlayer palette shadow when the theme provides one, otherwise the standard MUI elevation shadow.
+const getDrawerShadow = (theme: Theme): string => {
+    const themeWithShadows = theme as any;
+    return (
+        themeWithShadows.vars?.palette?.shadows?.level2 ?? themeWithShadows.palette?.shadows?.level2 ?? theme.shadows[2]
+    );
+};
+
 const Root = styled(MUIDrawer, {
     shouldForwardProp: (prop) => prop !== 'backgroundColor' && prop !== 'sideBorder',
 })<Pick<DrawerProps, 'backgroundColor' | 'sideBorder' | 'open'>>(({ backgroundColor, sideBorder, open, theme }) => ({
@@ -107,7 +115,7 @@ const Root = styled(MUIDrawer, {
         borderWidth: 0,
     },
     [`& .${drawerClasses.content}`]: {
-        boxShadow: sideBorder ? 'none' : (theme.vars || theme).palette.shadows.level2,
+        boxShadow: sideBorder ? 'none' : getDrawerShadow(theme),
     },
     [`& .${drawerClasses.content} > div > .BluiDrawerBody-root`]: {
         borderRight: sideBorder ? `1px solid ${(theme.vars || theme).palette.divider}` : 0,
