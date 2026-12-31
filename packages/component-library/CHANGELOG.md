@@ -2,6 +2,10 @@
 
 ## v9.0.0 (Unreleased)
 
+### Fixed
+
+- `<Drawer>` no longer fails when the theme does not define `palette.shadows`, it falls back to the Material UI shadow.
+
 ### Changed
 
 - Upgraded the component library to support Material UI v9.

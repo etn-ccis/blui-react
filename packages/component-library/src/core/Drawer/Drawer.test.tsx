@@ -11,7 +11,7 @@ import { DrawerNavGroup } from './DrawerNavGroup';
 import MoreVert from '@mui/icons-material/MoreVert';
 import { DrawerRailItem } from './DrawerRailItem';
 import { DrawerNavItem } from './DrawerNavItem';
-import { ThemeProvider } from '@mui/material/styles';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { blueThemes as theme } from '@brightlayer-ui/react-themes';
 
 afterEach(cleanup);
@@ -24,6 +24,25 @@ describe('Drawer', () => {
             </ThemeProvider>
         );
     });
+
+    it.each([false, true])(
+        'falls back to the MUI shadow when palette shadows are absent (cssVariables: %s)',
+        (cssVariables) => {
+            const muiTheme = createTheme({ cssVariables });
+            const { container } = render(
+                <ThemeProvider theme={muiTheme}>
+                    <Drawer open={true} />
+                </ThemeProvider>
+            );
+            expect(container.querySelector('.BluiDrawer-content')).toBeInTheDocument();
+            const styles = Array.from(document.styleSheets)
+                .flatMap((sheet) => Array.from(sheet.cssRules))
+                .map((rule) => rule.cssText)
+                .join('')
+                .replace(/\s+/g, '');
+            expect(styles).toContain(`.BluiDrawer-content{box-shadow:${muiTheme.shadows[2].replace(/\s+/g, '')};}`);
+        }
+    );
 
     it('renders all the Drawer child components', () => {
         render(
