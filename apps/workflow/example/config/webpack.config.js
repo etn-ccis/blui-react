@@ -546,31 +546,13 @@ module.exports = function (webpackEnv) {
         },
         plugins: [
             // Generates an `index.html` file with the <script> injected.
-            new HtmlWebpackPlugin(
-                Object.assign(
-                    {},
-                    {
-                        inject: true,
-                        template: paths.appHtml,
-                    },
-                    isEnvProduction
-                        ? {
-                              minify: {
-                                  removeComments: true,
-                                  collapseWhitespace: true,
-                                  removeRedundantAttributes: true,
-                                  useShortDoctype: true,
-                                  removeEmptyAttributes: true,
-                                  removeStyleLinkTypeAttributes: true,
-                                  keepClosingSlash: true,
-                                  minifyJS: true,
-                                  minifyCSS: true,
-                                  minifyURLs: true,
-                              },
-                          }
-                        : undefined
-                )
-            ),
+            new HtmlWebpackPlugin({
+                inject: true,
+                template: paths.appHtml,
+                // The unpatched html-minifier-terser dependency is removed via pnpm overrides.
+                // Keep this disabled in both modes; JS and CSS assets are still minified separately.
+                minify: false,
+            }),
             // Inlines the webpack runtime script. This script is too small to warrant
             // a network request.
             // https://github.com/facebook/create-react-app/issues/5358
