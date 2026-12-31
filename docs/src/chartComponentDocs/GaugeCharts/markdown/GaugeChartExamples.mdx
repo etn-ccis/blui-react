@@ -1,0 +1,43 @@
+import { BasicGaugeChart } from '../examples/BasicGaugeChart';
+import { ExtendedGaugeChart } from '../examples/ExtendedGaugeChart';
+import { GaugeChartWithThreshold } from '../examples/GaugeChartWithThreshold';
+import { GaugeChartWithInfoThreshold } from '../examples/GaugeChartWithInfoThreshold';
+import { EmptyStateGaugeChart } from '../examples/EmptyStateGaugeChart';
+
+## Basic Gauge
+
+The `<GaugeChart>` component is used to display the current value of a metric against a predefined range, providing a quick view of overall progress, utilization, or performance.
+
+The Gauge Chart component displays a semi-circular gauge using recharts, ideal for showing single metric values like percentages, power usage, or temperature readings. Customize the appearance with the `color`, `arcBackgroundColor` (track), and `valueFontSize` / `unitFontSize` props.
+
+<BasicGaugeChart />
+
+## Extended Arc Gauge
+
+The Extended Arc Gauge displays a single value against a predefined range using a larger arc span, offering improved visual emphasis and readability for critical metrics.
+
+Use the `startAngle` prop to widen the arc beyond a semicircle, clamped between `180` (semicircle) and `215` (the widest supported arc). The arc is always symmetric, so the end angle is derived automatically. The gauge automatically resizes to fit the wider arc, so no manual height or centering is needed.
+
+<ExtendedGaugeChart />
+
+## Threshold Gauge (Scale Variant)
+
+The Threshold Gauge is used to display a current value against predefined threshold ranges, enabling quick assessment of status, performance, or risk levels.
+
+Provide a `thresholds` array to color the arc based on the value. In `'scale'` mode (the default `thresholdLabelVariant`), the boundary labels appear around the arc. The order of the array decides which value ranges get which colors.
+
+<GaugeChartWithThreshold />
+
+## Threshold Gauge (Info Variant)
+
+This example demonstrates a Threshold Gauge with an informational overlay. Users can view detailed threshold definitions, ranges, and status classifications to better understand the meaning of the current value.
+
+Set `thresholdLabelVariant` to `'info'` with a `thresholds` array and `tooltipText` to show an info icon with tooltip guidance next to the value. Pass an `aboveValue` (such as a `ListItemTag`) to display a status tag alongside the info icon.
+
+<GaugeChartWithInfoThreshold />
+
+## Empty State Gauge
+
+When no finite value is available, you can display custom content using the `emptyStateContent` prop. This provides a better user experience by showing a meaningful message instead of a misleading gauge pinned at the minimum value.
+
+<EmptyStateGaugeChart />

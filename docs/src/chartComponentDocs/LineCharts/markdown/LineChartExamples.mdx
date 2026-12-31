@@ -1,0 +1,57 @@
+import React from 'react';
+import { DataLineChart, LineChart, EmptyStateLineChart, LineChartWithThreshold1, LineChartWithThreshold2, LineChartWithThreshold3, LineChartWithPrediction } from '../examples';
+
+## Data Setup and Structure
+
+All of these charting components require a dataset to graph your data. To ensure the components render correctly, you need to structure your JSON data in one of the two formats shown below (the `dataPredictive` object is only used for the Predictive Line Charts).
+
+<DataLineChart />
+
+The former is a standard dataset: an array of objects where each object represents a single data point along the category axis. Every object includes a `name` property for the category label (e.g., a month) and one key-value pair per series(e.g., `Legend 1`, `Legend 2`, `Legend 3`), whose values determine each line's height.
+
+The latter is a predictive dataset: an array of objects where each object represents one series. Every object has a `name` identifier plus <code>measured</code> and <code>forecast</code> properties, each holding an array of `{ x, y }` points that map a timestamp (`x`) to a numeric value (`y`). Splitting the points this way lets the chart render the measured history and the projected forecast as distinct segments of the same line.
+
+## Line Chart
+
+The `Linechart` typically displays data points connected by straight lines and is often used to illustrate variations in data over equal time intervals. The base axis represents categorical or time-based variables, while the vertical axis displays numeric values that determine the line's height.
+
+This example plots three data series against a shared category axis. The required props `xAxisKey` and `lines` map the data to the chart, while additional props customize its appearance and behavior: a `'standard'` legend and a `'multiple'` item tooltip aid readability, `yAxisUnit` labels the y-axis in `'kW'`, and `yAxisDomain` fixes its range. The `gridLineCount` and `lineWidth` props tune the grid density and stroke weight for a cleaner presentation.
+
+<LineChart />
+
+## Line Chart with Threshold-1
+
+The Line Chart with Threshold-1 shows multiple data series over time and includes configurable threshold lines to indicate target ranges, limits, or alert levels. This chart is commonly used for performance monitoring, capacity management, and anomaly detection.
+
+This example adds horizontal threshold markers to a standard multi-series line chart. The required props `xAxisKey` and `lines` map the data to the chart, while the `yReferenceLines` prop draws two `'text'` styled lines at `'100'` and `'155'` on the y-axis, labeled `'50%'` and `'80%'` to flag key thresholds. A `'standard'` legend and a `'multiple'` item tooltip aid readability and `yAxisUnit` labels the y-axis in `'kW'`.
+
+<LineChartWithThreshold1 /> 
+
+## Line Chart with Threshold-2
+
+This variant demonstrates a Line Chart with Threshold-2, where line segments change color based on predefined threshold ranges. The labeled boundaries (`'50%'` and `'80%'`) make it easy to see when the measured value moves from a normal range into warning and critical zones over time.
+
+This variant plots a single time-series line whose color changes as it crosses defined limits. The `thresholds` prop recolors the line to yellow above `'110'` and red above `'215'` to signal warning and critical ranges, while the `yReferenceLines` prop draws matching `'text'` styled lines at those values, labeled `'50%'` and `'80%'`. A `'single'` tooltip reports the hovered value, `legendType` is set to `'none'` since there is one series and `xAxisInterval` thins the category labels for a cleaner axis.
+
+<LineChartWithThreshold2 />
+
+## Line Chart with Threshold-3
+
+This variant demonstrates a Line Chart with Threshold Zones. Colored background bands represent predefined operating ranges, allowing users to quickly understand whether values fall within normal, warning, or critical thresholds over time.
+
+This variant plots a single time-series line over a banded background that highlights when the measured power enters warning and critical ranges. The `underlay` prop renders a `<ChartUnderlay />` with `'horizontal'` orientation and `thresholds` at `'130'` and `'195'`, shading the regions between those limits. A `'single'` tooltip reports the hovered value, `legendType` is set to `'none'` since there is one series, and `xAxisInterval` thins the category labels for a cleaner axis.
+
+<LineChartWithThreshold3 />  
+
+## Line Chart with Prediction
+
+This Line Chart includes checkbox controls that allow users to dynamically filter visible data series, making it easier to compare trends and analyze specific metrics over time. Additionally, this example highlights the daytime hours with a vertical underlay, marks the current time with a chip-styled reference line, and uses a multi-item tooltip to compare every series at the hovered point.
+
+This `'predictive'` variant combines several features into a single real-world energy dashboard view. Setting `type` to `'predictive'` renders each series as a solid `'measured'` segment that transitions into a dashed `'forecast'` segment, with every line mapping its `dataKey1` and `dataKey2` to the measured and predicted values. It plots five series from the Brightlayer UI data visualization palette with an interactive checkbox legend (`legendType` set to `'interactive'`) so users can toggle each series. A vertical `underlay` highlights the daytime range between `'06:00'` and `'18:00'`, a chip-styled `xReferenceLine` marks the `'current time'` and a `'multiple'` item tooltip compares every series at the hovered point along the 24-hour timeline.
+
+<LineChartWithPrediction />
+
+## Line Chart Empty State
+
+This variant demonstrates how the `LineChart` behaves when `data` is empty. Instead of rendering axes and series, it displays a default empty-state message to communicate that no data is currently available. When no data is available, the Line Chart renders a built-in empty state message instead of a blank chart.
+<EmptyStateLineChart />

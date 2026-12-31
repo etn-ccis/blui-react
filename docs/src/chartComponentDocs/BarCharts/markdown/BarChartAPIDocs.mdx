@@ -1,0 +1,119 @@
+## Data
+
+| Key             | Description                                                                 | Type     | Example  |
+|-----------------|-----------------------------------------------------------------------------|----------|----------|
+| `[xAxisKey]`    | The x-axis value for the data point (the key matches the `xAxisKey` prop, e.g. `name` or `x`). | `string` \| `number` | `'Mon'`  |
+| `[dataKey]`     | The value for a specific data series (the key matches a bar's `dataKey`). The value can be a string or a positive or negative number. | `string` \| `number` | `4000`   |
+
+## Bar Chart API
+
+| Prop Name       | Description                                                                 | Type     | Required | Default     |
+|-----------------|-----------------------------------------------------------------------------|----------|----------|-------------|
+| `data`          | An array of data objects. Each object should contain keys matching `xAxisKey` and the `dataKey` values in `bars`. | `T[]` where `T extends BarChartDataItem` | Yes      |             |
+| `xAxisKey`      | The key in the dataset that represents the x-axis values. | `Extract<keyof T, string>` | Yes      |             |
+| `bars`          | An array of objects defining the bars to be displayed. Each object contains a `dataKey` and optional styling properties (`fill`, `stroke`, `stackId`, `label`). | `Array<BarConfig<T>>` | Yes      |             |
+| `size`          | The size of the chart.                                                      | `'small' \| 'medium' \| 'large'` | No      | `'medium'`  |
+| `chartHeight`   | Custom chart height in pixels. Overrides the default height based on size (small: 255, medium: 355, large: 520). | `number` | No      |             |
+| `chartWidth`    | Custom chart width in pixels. Overrides the default max width based on size (small: 320, medium: 420, large: 960). | `number` | No      |             |
+| `yAxisUnit`     | The unit to be displayed on the y-axis.                                     | `string` | No      |             |
+| `yAxisUnitPrefix` | When `true`, renders the Y-axis unit before the value (e.g., `kWh 100`). | `boolean` | No      | `false`     |
+| `yAxisValueFormatter` | Custom formatter function for Y-axis values.                           | `(value: number) => string` | No |  |
+| `yAxisDomain`   | Domain for Y-axis [min, max]. Each value can be `'auto'`, `'dataMin'`, `'dataMax'`, or a number. | `[number \| 'auto' \| 'dataMin' \| 'dataMax', number \| 'auto' \| 'dataMin' \| 'dataMax']` | No |  |
+| `xAxisValueFormatter` | Custom formatter function for X-axis labels (e.g., format dates, numbers, or custom text). | `(value: string \| number) => string` | No |  |
+| `gridLineCount` | Number of grid lines (and Y-axis ticks) to display. Recharts may adjust this for nice intervals. | `number` | No |  |
+| `tooltip`       | Whether to display tooltips on hover. **Note:** Tooltip only appears when directly hovering over a bar, not in the gaps between bars. | `boolean`| No      |             |
+| `tooltipContent` | Custom tooltip content component. Receives `TooltipContentProps`. | `React.ComponentType<TooltipContentProps>` | No | |
+| `tooltipFormatter` | Custom formatter for tooltip values. Receives `(value, dataKey, payload)` and returns a formatted string. | `(value: number, dataKey: string, payload: Record<string, unknown>) => string` | No | |
+| `xReferenceLines`| An array of vertical reference lines with optional labels. Uses the shared `ChartReferenceLine` shape. See [referenceLine](#reference-line). | `ChartReferenceLine[]`  | No      |             |
+| `yReferenceLines`| An array of horizontal reference lines with optional labels. Uses the shared `ChartReferenceLine` shape. See [referenceLine](#reference-line). | `ChartReferenceLine[]`  | No      |             |
+| `orientation`   | The orientation of the bar chart (`vertical` or `horizontal`).              | `'vertical' \| 'horizontal'` | No      | `'vertical'`|
+| `negative`      | Enables support for negative bar values.                                   | `boolean` | No     |             |
+| `legendType`    | The type of legend to display (`standard`, `interactive`, or `none`). `standard` maps to the visual circle legend and `interactive` maps to the checkbox legend. | `'standard' \| 'interactive' \| 'none'` | No      | `'standard'`  |
+| `thresholds`    | Array of threshold configurations that color the portion of each bar at or above the matching threshold. When `underlay` is not provided, each numeric `ifAbove` value also renders a threshold reference line. If a threshold entry omits `color`, it defaults to `dataVisUnderlay.danger`. | `BarChartThreshold[]`  | No      |             |
+| `threshold`     | **Deprecated.** Use `thresholds` instead. Equivalent to `thresholds={[{ ifAbove: threshold, color: thresholdColor }]}`. | `number` | No | |
+| `thresholdColor`| **Deprecated.** Use per-entry `color` on `thresholds` instead. Also used as the default `color` for any `thresholds` entry that omits one. | `string` | No | `dataVisUnderlay.danger` |
+| `underlay`      | A custom underlay element rendered behind bars, using the shared `ChartUnderlay` component. See [Chart Underlay](#chart-underlay). | `React.ReactElement<ChartUnderlayProps>` | No | |
+| `barGap`        | Gap between bars in a grouped bar chart.                                    | `number` | No      | `4`         |
+| `barSize`       | Width of each bar in pixels.                                                | `number` | No      | `24`        |
+| `useSvgText`    | Use native SVG text elements instead of `foreignObject` for axis labels. Enable this when exporting charts to PDF or SVG, as `foreignObject` is not supported by many PDF renderers (e.g., wkhtmltopdf, Puppeteer PDF mode). | `boolean`| No      | `false`     |
+| `sx`            | MUI sx prop for custom styling of the root element.                         | `SxProps<Theme>` | No |          |
+| `className`     | CSS class name for the root element.                                        | `string` | No      |             |
+| `classes`       | Override or extend the styles applied to the component. See Style Overrides below. | `BarChartClasses` | No | |
+| `style`         | Inline styles for the root element.                                         | `React.CSSProperties` | No |     |
+| `ariaLabel`     | Accessible label for screen readers (used with `role="img"`).               | `string` | No      | `'Bar chart'` |
+| `emptyStateProps` | Props for the Brightlayer UI empty state displayed when the data array is empty. | `EmptyStateProps` | No |           |
+
+Legend rendering is controlled by `legendType` and appears only when there are 2 or more bars.
+
+## Bar Series Configuration
+
+Configuration for each bar series in the `bars` array.
+
+| Property | Description                                                                 | Type     | Default |
+|----------|-----------------------------------------------------------------------------|----------|---------|
+| `dataKey`| The key to access data from the data array                                  | `Extract<keyof T, string>` |         |
+| `stackId`| Optional identifier for stacking bars together. Bars with the same `stackId` will be stacked. | `string` |         |
+| `fill`   | Fill color for the bar                                                      | `string` |         |
+| `stroke` | Stroke color for the bar                                                    | `string` |         |
+| `label`  | Custom label text for the legend. If not provided, `dataKey` is used.       | `string` |         |
+
+## Reference Line
+
+Shape of each object in the `xReferenceLines` and `yReferenceLines` arrays.
+
+| Key     | Description                                   | Type                 | Required | Example  |
+|---------|-----------------------------------------------|----------------------|----------|----------|
+| `value` | The axis value where the reference line sits. | `string` \| `number` | Yes      | `110`    |
+| `label` | The label text for the reference line.        | `string`             | No       | `'50%'`  |
+| `style` | The style of the reference line label.        | `'text'` \| `'chip'` | No       | `'text'` |
+
+## Threshold Configuration
+
+Configuration for each threshold in the `thresholds` array.
+
+| Property  | Description                                                                 | Type                 | Default |
+|-----------|-----------------------------------------------------------------------------|----------------------|---------|
+| `ifAbove` | Apply this threshold color when the bar value is at or above this value     | `number \| string` | Yes     |
+| `color`   | Color to apply to the portion of the bar in this threshold range. Defaults to `dataVisUnderlay.danger` when omitted. | `string` | `dataVisUnderlay.danger` |
+
+## Custom Tooltip Content
+
+Props passed to a component supplied via `tooltipContent`.
+
+| Property | Description | Type |
+|----------|-------------|------|
+| `active` | Whether the tooltip is active/visible | `boolean` |
+| `payload` | Array of data items for the hovered point | `TooltipPayloadItem[]` |
+| `label` | The X-axis category label | `string` |
+| `xAxisKey` | The X-axis key used in the data | `string` |
+| `yAxisUnit` | The Y-axis unit | `string` |
+| `thresholds` | Thresholds used for bar coloring | `BarChartThreshold[]` |
+| `threshold` | **Deprecated.** The legacy single threshold value. Use `thresholds` instead. | `number` |
+| `thresholdColor` | **Deprecated.** The legacy threshold color. Use `color` on `thresholds` instead. | `string` |
+
+## Chart Underlay
+
+The `ChartUnderlay` element passed to the `underlay` prop. It renders horizontal or vertical threshold bands behind the chart. When `orientation="vertical"` and the `thresholds` values match category labels from `xAxisKey`, the zone boundaries align to the center of each category band.
+
+| Prop Name     | Description                                          | Type                           | Required | Default           |
+|---------------|-----------------------------------------------------|--------------------------------|----------|-------------------|
+| `orientation` | The direction of the threshold bands.               | `'horizontal'` \| `'vertical'` | Yes      |                   |
+| `thresholds`  | Threshold zones. Each entry defines a boundary and may provide a color and icon. | `Array<{ value: number \| string; color?: string; icon?: JSX.Element; iconColor?: string }>` | No |                   |
+
+## Style Overrides
+
+You can override the default styles used by Brightlayer UI by:
+
+- using the `sx` prop
+- passing a `classes` prop with keys from the Name column below
+- using the Global CSS Class in your main stylesheet
+
+For more details on styling options check out our [Styling Guide](https://github.com/etn-ccis/blui-react/blob/master/docs/src/shared/markdown/StyleOverridesGuide.md).
+
+| Name       | Global CSS Class | Description                                              |
+| :--------- | :--------------- | :------------------------------------------------------- |
+| `root`       | .BluiBarChart-root | Styles applied to the root element.                    |
+| `chartContainer` | .BluiBarChart-chartContainer | Styles applied to the chart container element. |
+| `legend`     | .BluiBarChart-legend | Styles applied to the legend container (when legend is rendered).                |
+| `legendItem` | .BluiBarChart-legendItem | Styles applied to each legend item (when legend is rendered).                 |
+| `legendLabel` | .BluiBarChart-legendLabel | Styles applied to each legend label (when legend is rendered).               |

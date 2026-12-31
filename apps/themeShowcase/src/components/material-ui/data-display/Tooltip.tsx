@@ -38,14 +38,14 @@ export const TooltipExample: React.FC = () => (
             <Box sx={tooltipContainerStyles}>
                 <Tooltip
                     title="I'm a tooltip with a fade animation"
-                    TransitionComponent={Fade}
-                    TransitionProps={{ timeout: 600 }}
+                    slots={{ transition: Fade }}
+                    slotProps={{ transition: { timeout: 600 } }}
                 >
                     <Button variant="outlined">Fade</Button>
                 </Tooltip>
             </Box>
             <Box sx={tooltipContainerStyles}>
-                <Tooltip title="I'm a tooltip with a zoom animation" TransitionComponent={Zoom}>
+                <Tooltip title="I'm a tooltip with a zoom animation" slots={{ transition: Zoom }}>
                     <Button variant="outlined">Zoom</Button>
                 </Tooltip>
             </Box>

@@ -35,5 +35,9 @@ inquirer.prompt(QUESTIONS).then((answers) => {
 
     fs.mkdirSync(`${CURR_DIR}/${projectName}`);
     fs.cpSync(templatePath, projectName, { recursive: true });
-    fs.renameSync(`${projectName}/gitignore`, `${projectName}/.gitignore`);
+    const gitignorePath = `${projectName}/gitignore`;
+    const dotGitignorePath = `${projectName}/.gitignore`;
+    if (fs.existsSync(gitignorePath) && !fs.existsSync(dotGitignorePath)) {
+        fs.renameSync(gitignorePath, dotGitignorePath);
+    }
 });

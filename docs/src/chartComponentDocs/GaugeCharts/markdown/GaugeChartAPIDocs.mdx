@@ -1,0 +1,51 @@
+## GaugeChart API
+
+| Prop Name | Description | Type | Required | Default |
+|---|---|---|---|---|
+| `value` | The current value to display on the gauge. | `number` | Yes | - |
+| `aboveValue` | Custom content rendered above the value (for example a status tag, icon, or text). | `ReactNode` | No | - |
+| `belowValue` | Custom content rendered below the value (for example a subtitle, icon, or text). | `ReactNode` | No | - |
+| `min` | The minimum value of the gauge. | `number` | No | `0` |
+| `max` | The maximum value of the gauge. | `number` | No | `100` |
+| `unit` | The unit to display alongside the value (for example `%`, `kW`, `$`). | `string` | No | `''` |
+| `unitPrefix` | When `true`, the `unit` is rendered before the value (`$ 8,452`) instead of after it (`3,452 kW`). Long values wrap the unit to the next line automatically. | `boolean` | No | `false` |
+| `showUnitInScaleLabels` | When `true`, the `unit` is also applied to the scale boundary labels (`0 / 60 / 100`) in the `'scale'` threshold variant, honoring `unitPrefix`. | `boolean` | No | `false` |
+| `width` | Width of the gauge chart in pixels. Drives the arc size; the height is derived automatically from the arc. | `number` | No | `240` |
+| `color` | The color of the gauge fill. | `string` | No | Varies for light/dark theme |
+| `arcBackgroundColor` | The color of the gauge background track. | `string` | No | Varies for light/dark theme |
+| `showValue` | Whether to show the value text in the center. | `boolean` | No | `true` |
+| `valueFontSize` | Font size for the value text. A number is treated as pixels. | `string \| number` | No | Sized automatically from the value length and whether a `unit` is shown |
+| `unitFontSize` | Font size for the unit text. A number is treated as pixels. | `string \| number` | No | `20` |
+| `arcThickness` | Thickness of the gauge arc in pixels. | `number` | No | `18` |
+| `startAngle` | Start angle of the arc in degrees. The arc is always symmetric, so the end angle is derived automatically (`endAngle = 180 - startAngle`). Clamped between `180` (semicircle, the smallest arc) and `215` (the widest supported arc). The gauge automatically sizes its height and centers the arc to fit, so no manual height/center is needed. | `number` | No | `180` |
+| `tooltipText` | Tooltip content shown when hovering the info icon. | `ReactNode` | No | - |
+| `thresholds` | Threshold zones that color the arc based on the value. Each entry's `color` applies to values below its `ifBelow` boundary. The final entry (omit `ifBelow`) is the catch-all for the remaining range. The order you provide determines which value ranges get which colors. When omitted, the gauge renders as a plain gauge using `color`. | `GaugeThreshold[]` | No | - |
+| `thresholdLabelVariant` | Display mode for threshold gauges: `'scale'` shows boundary value labels around the arc, `'info'` shows an info icon with tooltip. | `'scale' \| 'info'` | No | `'scale'` |
+| `emptyStateContent` | Custom content to display when `value` is missing or not a finite number. If not provided, renders a placeholder box with "No data available" text. | `ReactNode` | No | - |
+| `classes` | Style overrides | `GaugeChartClasses` | No | - |
+
+Any other props supplied will be provided to the root element ([`Box`](https://mui.com/material-ui/api/box/)).
+
+### GaugeThreshold
+
+| Prop Name | Description | Type | Required | Default |
+|---|---|---|---|---|
+| `ifBelow` | Upper boundary for this zone. The color applies to values below this number. Omit on the final (catch-all) entry. | `number` | No | - |
+| `color` | The color applied to values that fall within this zone. | `string` | Yes | - |
+
+### Style Overrides
+
+You can override the default styles used by Brightlayer UI by:
+
+- using the `sx` prop
+- passing a `classes` prop with keys from the Name column below
+- using the Global CSS Class in your main stylesheet
+
+| Name | Global CSS Class | Description |
+|---|---|---|
+| root | .BluiGaugeChart-root | Styles applied to the root element |
+| value | .BluiGaugeChart-value | Styles applied to the value text |
+| unit | .BluiGaugeChart-unit | Styles applied to the unit text |
+| aboveValue | .BluiGaugeChart-aboveValue | Styles applied to the content rendered above the value |
+| belowValue | .BluiGaugeChart-belowValue | Styles applied to the content rendered below the value |
+| scaleLabel | .BluiGaugeChart-scaleLabel | Styles applied to the boundary value labels around the arc (scale variant) |

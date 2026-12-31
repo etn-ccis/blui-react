@@ -7,6 +7,15 @@ export default defineConfig({
     // depending on your application, base can also be "/"
     base: '/',
     plugins: [react(), viteTsconfigPaths()],
+    // Keep dependency optimization and production output aligned with tsconfig's ES2020 target.
+    optimizeDeps: {
+        esbuildOptions: {
+            target: 'es2020',
+        },
+    },
+    build: {
+        target: 'es2020',
+    },
     server: {
         // this ensures that the browser opens upon server start
         open: true,

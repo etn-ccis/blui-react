@@ -58,7 +58,7 @@ export const App = (): JSX.Element => {
                 <Box style={{ maxWidth: 600, margin: '0 auto' }}>
                     <Box style={{ textAlign: 'center' }}>
                         <BluiSVGStyled size={sm ? 100 : 160} color={theme.vars.palette.primary.main} />
-                        <Typography variant={sm ? 'h4' : 'h2'} paragraph>
+                        <Typography variant={sm ? 'h4' : 'h2'} component="p" sx={{ mb: '16px' }}>
                             Welcome to Brightlayer{' '}
                             <Box
                                 component="span"

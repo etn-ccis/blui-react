@@ -20,10 +20,10 @@ import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import CardHeader from '@mui/material/CardHeader';
+import { ChartsExample } from '../../components/brightlayer-ui/data-display/ChartsExample';
 
 export const BLUIDataDisplay: React.FC = () => {
     const examples: ComponentExample[] = [
-        // { label: 'Image Annotator', component: <ImageAnnotationExample />, fullWidth: true },
         { label: 'Channel Value', component: <ChannelValueExample /> },
         { label: 'Empty State', component: <EmptyStateExample /> },
         { label: 'File Drag Upload', component: <FileDragUploadExample />, fullWidth: true },
@@ -38,6 +38,14 @@ export const BLUIDataDisplay: React.FC = () => {
 
     return (
         <>
+            <Box sx={{ m: 2 }}>
+                <Card sx={{ width: '100%' }}>
+                    <CardHeader title="Charts" />
+                    <CardContent>
+                        <ChartsExample />
+                    </CardContent>
+                </Card>
+            </Box>
             <Box sx={{ m: 2 }}>
                 <Card sx={{ width: '100%' }}>
                     <CardHeader title="Image Annotator" />

@@ -1,0 +1,88 @@
+import React, { useEffect } from 'react';
+
+import { DataBarColumnHeatmap } from '../examples/DataBarColumnHeatmap';
+import { BarColumnHeatmapExample } from '../examples/BarColumnHeatmapExample';
+import { LegendBoundariesHeatmapExample } from '../examples/LegendBoundariesHeatmapExample';
+import { MonthlyYearHeatmapExample } from '../examples/MonthlyYearHeatmapExample';
+import { GradientLegendHeatmapExample } from '../examples/GradientLegendHeatmapExample';
+import { CustomScaleHeatmapExample } from '../examples/CustomScaleHeatmapExample';
+import { LegendColorsHeatmapExample } from '../examples/LegendColorsHeatmapExample';
+import { LegendColorsGradientHeatmapExample } from '../examples/LegendColorsGradientHeatmapExample';
+import { AxisFormattingHeatmapExample } from '../examples/AxisFormattingHeatmapExample';
+import { CustomTooltipHeatmapExample } from '../examples/CustomTooltipHeatmapExample';
+import { ResponsiveHeatmapExample } from '../examples/ResponsiveHeatmapExample';
+import { EmptyStateHeatmapExample } from '../examples/EmptyStateHeatmapExample';
+
+export const BarColumnHeatmapExamples = ({ section }) => {
+  useEffect(() => {
+    if (section) {
+      const element = document.getElementById(section);
+      if (element) {
+        const headerOffset = 150;
+        const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({
+          top: elementPosition - headerOffset,
+          behavior: 'instant'
+        });
+      }
+    }
+  }, [section]);
+
+  return (
+    <>
+      <h2 id="Data_Setup">Data Setup and Structure</h2>
+      <p>The Bar Column Heatmap expects a flat array of cell objects. Each cell contains an <code>x</code> category for the column, a <code>y</code> category for the row, and a numeric <code>value</code> that controls its color intensity. Use <code>xAxisLabels</code> and <code>yAxisLabels</code> to define the order of categories and to preserve rows or columns that do not have a data point.</p>
+      <DataBarColumnHeatmap />
+      <p>The example starts with a two-dimensional <code>values</code> matrix. The outer <code>flatMap</code> iterates over each y-axis row, and the inner <code>map</code> iterates over each x-axis column. The indexes connect the matrix value to its coordinates: <code>values[yIndex][xIndex]</code> becomes one flattened cell with <code>x</code>, <code>y</code>, and <code>value</code>. This is the same pattern used by the full day-and-hour dataset. The same approach works for months on the x-axis and years on the y-axis.</p>
+
+      <h2 id="Basic_Heatmap">Basic Heatmap</h2>
+      <p>Provide a flat array of cells with <code>x</code>, <code>y</code>, and numeric <code>value</code> properties. Use <code>xAxisLabels</code> and <code>yAxisLabels</code> to control category order, and <code>xAxisLabelFormatter</code> to customize displayed labels without changing the category used by data or tooltips. Provide either <code>legendCount</code> or <code>legendBoundaries</code> to configure the legend scale.</p>
+      <BarColumnHeatmapExample />
+
+      <h2 id="Legend_Boundaries_And_Segments">Legend Boundaries and Segments</h2>
+      <p>For a row legend, <code>legendBoundaries</code> defines the value boundaries between legend segments and takes precedence over <code>legendCount</code>. The number of legend segments is always one more than the number of boundaries. For example, <code>{'legendBoundaries={[400, 800, 1200]}'}</code> creates <code>&lt;400</code>, <code>400-800</code>, <code>800-1200</code>, and <code>&gt;1200</code> ranges.</p>
+      <p>If <code>legendBoundaries</code> is omitted, <code>legendCount</code> divides the active value domain evenly. TypeScript requires at least one of these props so the legend scale is always configured by the caller. The example below uses five explicit boundaries, producing six legend segments and six matching custom labels.</p>
+      <LegendBoundariesHeatmapExample />
+
+      <h2 id="Months_By_Year">Months by Year</h2>
+      <p>A Bar Column Heatmap can compare any two categorical dimensions. This compact example places all twelve months on the x-axis and three years on the y-axis to compare monthly utilization patterns across a short dataset.</p>
+      <MonthlyYearHeatmapExample />
+
+      <h2 id="Gradient_Legend">Gradient Legend</h2>
+      <p>Set <code>legendStyle="gradient"</code> for a continuous color scale. The gradient can be placed on either side with <code>gradientPosition</code>; <code>gradientBarWidth</code> controls its thickness and <code>gradientGap</code> controls the space between the plot and legend.</p>
+      <GradientLegendHeatmapExample />
+
+      <h2 id="Custom_Scale_And_Cells">Custom Scale and Cell Appearance</h2>
+      <p>Customize a discrete legend scale with <code>legendBoundaries</code> and highest-to-lowest <code>legendLabels</code>. The base <code>color</code> is automatically converted into progressively lighter legend segments. Cell geometry can be adjusted independently with <code>cornerRadius</code>, <code>columnGap</code>, and <code>cellGap</code>.</p>
+      <CustomScaleHeatmapExample />
+
+      <h2 id="Custom_Legend_Colors">Custom Legend Colors</h2>
+      <p>By default every legend segment is the base <code>color</code> at a progressively higher opacity. Use <code>legendColors</code> to give an individual legend segment its own color and opacity instead. Entries are ordered highest to lowest segment, matching <code>legendLabels</code>. This example shows all supported entries: a color-only danger segment, an opacity-only high-risk segment, a color-and-opacity vulnerable segment, and a <code>null</code> segment that keeps the default safe color.</p>
+      <p>The array is sparse: pass <code>null</code> for any legend segment that should keep its default appearance, so a single segment can be recolored without restating the others. An entry that supplies only <code>opacity</code> keeps the base <code>color</code> at that opacity, while an entry that supplies a <code>color</code> renders fully opaque unless an explicit <code>opacity</code> is given. Cells whose value falls in a segment are painted with that segment's resolved color, and the legend updates to match.</p>
+      <LegendColorsHeatmapExample />
+
+      <p>The same <code>legendColors</code> array also drives <code>legendStyle="gradient"</code>. Rather than ramping a single color's opacity, the gradient bar blends through each legend color in order, and cell colors are interpolated from the same blend so the plot and the legend always agree.</p>
+      <LegendColorsGradientHeatmapExample />
+
+      <h2 id="Axis_And_Value_Formatting">Axis and Value Formatting</h2>
+      <p>Category identities and displayed text can differ. This example uses short unique x-axis values in the data, supplies full names through <code>xAxisTooltipLabels</code>, and formats both axes. It also demonstrates a prefixed <code>unit</code>, <code>unitPrefix</code>, and a domain-specific <code>tooltipValueLabel</code>.</p>
+      <AxisFormattingHeatmapExample />
+
+      <h2 id="Custom_Tooltip">Custom Tooltip</h2>
+      <p>The <code>tooltipFormatter</code> callback replaces the default tooltip body with an HTML string. Its context includes the axis labels, raw and formatted values, and the exact <code>color</code> of the hovered cell, so custom content can remain visually connected to the heatmap scale.</p>
+      <CustomTooltipHeatmapExample />
+
+      <h2 id="Responsive_And_Style_Overrides">Responsive Sizing and Style Overrides</h2>
+      <p>Set <code>width="100%"</code> for responsive layouts and use <code>height</code> to reserve a stable chart canvas. When axis arrays are omitted, categories are inferred from the first-seen values in <code>data</code>. This example also disables <code>tooltip</code>, supplies an <code>ariaLabel</code>, and targets the root and ECharts container through <code>classes</code>.</p>
+      <ResponsiveHeatmapExample />
+
+      <h2 id="Empty_State">Empty State</h2>
+      <p>When <code>data</code> is empty, customize the default empty state message using <code>emptyStateProps</code> to override the title, description, and icon. The empty state is centered inside the configured <code>width</code> and <code>height</code>.</p>
+      <EmptyStateHeatmapExample />
+    </>
+  );
+};
+
+export default BarColumnHeatmapExamples;
+
+

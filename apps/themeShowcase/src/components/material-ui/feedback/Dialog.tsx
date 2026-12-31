@@ -80,7 +80,7 @@ export const DialogExample: React.FC = () => {
             <Button variant="outlined" color="primary" onClick={handleFullDialogClickOpen} sx={buttonStyles}>
                 Open Full Screen Dialog
             </Button>
-            <Dialog fullScreen open={fullDialogOpen} onClose={handleFullDialogClose} TransitionComponent={Transition}>
+            <Dialog fullScreen open={fullDialogOpen} onClose={handleFullDialogClose} slots={{ transition: Transition }}>
                 <AppBar
                     sx={{
                         position: 'relative',

@@ -1,0 +1,58 @@
+## Cell Data
+
+| Key     | Description                                                              | Type               | Required | Example      |
+|---------|--------------------------------------------------------------------------|--------------------|----------|--------------|
+| `x`     | Column category. Must match an entry in `xAxisLabels`.                    | `string \| number` | Yes      | `'Tuesday'`  |
+| `y`     | Row category. Must match an entry in `yAxisLabels`.                       | `string \| number` | Yes      | `'4 AM'`     |
+| `value` | Numeric value that determines the cell's color.                          | `number`           | Yes      | `1820`       |
+
+## Bar Column Heatmap API
+
+| Prop Name             | Description                                                                                                   | Type                                      | Required | Default                |
+|-----------------------|---------------------------------------------------------------------------------------------------------------|-------------------------------------------|----------|------------------------|
+| `data`                | Cells to render. Each references an `x`/`y` category and a `value`.                                            | `BarColumnHeatmapDataPoint[]`             | Yes      |                        |
+| `animate` | Reveals and fades the plot once on first populated render. Axes/legends stay static; data, hover, and resize updates do not replay entry. | `boolean` | No | `true` |
+| `xAxisLabels`         | Ordered x-axis category labels (left → right) — the unique cell identities referenced by `data.x`. Defaults to the unique `x` values from `data`. | `Array<string \| number>` | No |          |
+| `yAxisLabels`         | Ordered y-axis category labels (top → bottom). Defaults to the unique `y` values from `data`.                  | `Array<string \| number>`                 | No       |                        |
+| `xAxisTooltipLabels`  | Custom formatter function for x-axis label in Tooltip.                                                                   | `Array<string \| number>`                 | No       | `xAxisLabels`          |
+| `xAxisLabelFormatter`  | Custom formatter function for x-axis labels.                                                                  | `(label: string, index: number) => string` | No     |                        |
+| `yAxisLabelFormatter`  | Custom formatter function for y-axis labels.                                                                  | `(label: string, index: number) => string` | No     |                        |
+| `legendStyle`         | Legend presentation — a discrete `row` legend or a continuous `gradient` bar.                                  | `'row' \| 'gradient'`                     | No       | `'row'`                |
+| `legendCount`         | Number of discrete legend segments when `legendBoundaries` is not provided. Either `legendCount` or `legendBoundaries` must be provided. | `number` | Conditional | |
+| `legendBoundaries`    | Explicit interior legend boundaries. When provided, these take precedence over `legendCount` and define the number of legend segments as `legendBoundaries.length + 1`. For example, `[400, 800, 1200]` creates four legend segments. Either `legendBoundaries` or `legendCount` must be provided. | `number[]` | Conditional | |
+| `legendLabels`        | Custom text for each `row` legend segment, ordered highest → lowest. Provide one label per segment; extra labels are ignored. | `string[]` | No | |
+| `color`               | Base cell color. Defaults to the theme's data-visualization blue (`#005EB8` light, `#2D71D2` dark).           | `string`                                  | No       |                        |
+| `legendColors`        | Per-segment color and opacity overrides, ordered highest → lowest segment to match `legendLabels`. Each entry is a hex string or a `{ color, opacity }` object; pass `null` to leave a segment at its default. An entry with a `color` renders fully opaque unless `opacity` is given; an entry with only `opacity` keeps the base `color`. Also drives the `gradient` legend, which blends through the listed colors instead of ramping the base color's opacity. Non-hex colors fall back to the base `color`. | `Array<string \| { color?: string; opacity?: number } \| null>` | No | |
+| `cornerRadius`        | Cell corner radius in px.                                                                                     | `number`                                  | No       | `1`                    |
+| `cellHeight`          | Fixed cell height in px. A cell is reduced only when its available category band cannot fit this height and `cellGap`. | `number`                            | No       | `8.75`                 |
+| `columnGap`           | Horizontal gap between columns in px.                                                                         | `number`                                  | No       | `24`                   |
+| `cellGap`             | Vertical gap between cells within a column in px.                                                             | `number`                                  | No       | `12`                   |
+| `unit`                | Unit appended to values (tooltip, legend, gradient bar), e.g. `kW`.                                            | `string`                                  | No       | `''`                   |
+| `unitPrefix`          | When `true`, the unit is placed before the value.                                                            | `boolean`                                 | No       | `false`                |
+| `gradientBarWidth`    | Gradient bar thickness in px, normalized to a multiple of 4 and clamped to `8`–`24`.                         | `number`                                  | No       | `8`                    |
+| `gradientPosition`    | Side for the gradient bar and its top/bottom value labels. The plot shrinks only while the gradient is active. | `'left' \| 'right'`                       | No       | `'right'`              |
+| `gradientGap`         | Gap in px between the heatmap plot and active gradient legend. Values below `0` resolve to `0`; values above `40` intentionally allow the legend to extend beyond the container. Reducing the gap widens truncated endpoint labels. | `number` | No | `40` |
+| `tooltip`             | Show a tooltip on hover.                                                                                      | `boolean`                                 | No       | `true`                 |
+| `tooltipValueLabel`   | Label shown next to the value in the tooltip. Required when `tooltip` is omitted or `true`; optional when `tooltip={false}`. | `string` | Conditional |                        |
+| `tooltipFormatter`    | Replace the default tooltip body. Returns an HTML string.                                                     | `(ctx: BarColumnHeatmapTooltipContext) => string` | No |                |
+| `height`              | Chart height in px. When omitted, the chart grows with the number of y-axis rows.                             | `number`                                  | No       |                        |
+| `width`               | Chart width. Defaults to `100%` of the container.                                                            | `number \| string`                        | No       | `'100%'`               |
+| `emptyStateProps`     | Props to customize the empty state. Overrides default title, description, and icon.                           | `EmptyStateProps`                         | No       |                        |
+| `ariaLabel`           | Accessible label for the chart.                                                                              | `string`                                  | No       | `'Bar column heatmap'` |
+| `classes`             | Override or extend the styles applied to inner elements. Keys: `root`, `chartContainer`, `emptyState`.        | `Partial<BarColumnHeatmapChartClasses>`   | No       |                        |
+
+## Style Override Classes
+
+You can override the default styles used by Brightlayer UI by:
+
+- using the `sx` prop
+- passing a `classes` prop with keys from the Name column below
+- using the Global CSS Class in your main stylesheet
+
+For more details on styling options check out our [Styling Guide](https://github.com/etn-ccis/blui-react/blob/master/docs/src/shared/markdown/StyleOverridesGuide.md).
+
+| Class key        | Target element                                        | Default CSS class                           |
+|------------------|-------------------------------------------------------|---------------------------------------------|
+| `root`           | Outermost `<div>` wrapper                             | `BluiBarColumnHeatmapChart-root`            |
+| `chartContainer` | The ECharts chart container                           | `BluiBarColumnHeatmapChart-chartContainer`  |
+| `emptyState`     | Container shown when `data` is empty                  | `BluiBarColumnHeatmapChart-emptyState`      |

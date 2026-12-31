@@ -1,0 +1,117 @@
+## Data
+
+| Key             | Description                                                                 | Type     | Example  |
+|-----------------|-----------------------------------------------------------------------------|----------|----------|
+| `name`          | The name or label for the data point.                                       | `string` | `'Mon'`  |
+| `dataKey`     | The value for a specific data series (e.g., `Consumption`, `Temperature`). The value can be positive or negative. | `number` | `4000`   |
+
+## Line Bar Composed Chart API
+
+| Prop Name       | Description                                                                 | Type     | Required | Default     |
+|-----------------|-----------------------------------------------------------------------------|----------|----------|-------------|
+| `data`          | An array of objects representing the dataset to be displayed in the chart. Each object should contain a `name` and `dataKey`. | `Array`  | Yes      |             |
+| `xAxisKey`      | The key in the dataset that represents the x-axis values.                   | `string` | No      |             |
+| `bars`          | An array of objects defining the bars to be displayed. Each object should contain a `dataKey` and optional styling properties. | `Array`  | Yes      |             |
+| `lines`         | An array of objects defining the lines to be displayed. Each object should contain a `dataKey` and optional styling properties. | `Array`  | Yes      |             |
+| `size`          | The size of the chart.                                                      | `string` | No      | `'medium'`  |
+| `yAxisUnit`     | The unit to be displayed on the left y-axis.                                | `string` | No      |             |
+| `yAxisUnitPrefix`| When `true`, displays the left Y-axis unit before values (e.g., `kWh 100`). | `boolean` | No      | `false`     |
+| `showRightYAxis`| Whether to show a secondary Y-axis on the right side for line series.        | `boolean`| No      |             |
+| `legendType`    | The type of legend to display (`standard`, `interactive`, or `none`). `standard` maps to the visual circle legend and `interactive` maps to the checkbox legend. | `string` | No      | `'standard'`  |
+| `tooltip`       | Whether to display tooltips on hover.                                       | `boolean`| No      |             |
+| `xReferenceLines`| Array of X-axis reference line configurations using the shared `ChartReferenceLine` shape. | `ChartReferenceLine[]` | No      | `[]` |
+| `yReferenceLines`| Array of Y-axis reference line configurations using the shared `ChartReferenceLine` shape. | `ChartReferenceLine[]` | No      | `[]` |
+| `thresholds`    | Array of threshold configurations for bar coloring. When `underlay` is not provided, each numeric `ifAbove` value also renders a threshold reference line. If a threshold entry omits `color`, it defaults to `dataVisUnderlay.danger`. See [Threshold Configuration](#threshold-configuration). | `Array` | No | `[]` |
+| `isThreshold`   | **Deprecated** compatibility flag for legacy threshold-based bar color switching. | `boolean`| No      | `false`     |
+| `threshold`     | **Deprecated** compatibility threshold value. Use `thresholds` instead.         | `number` | No      |             |
+| `thresholdColor`| **Deprecated** compatibility color for the legacy `threshold` prop.             | `string` | No      | `dataVisUnderlay.danger` |
+| `underlay`      | A custom underlay element rendered behind bars and lines. See [Chart Underlay](#chart-underlay). | `React.ReactElement<ChartUnderlayProps>` | No | |
+| `barGap`        | The gap between bars in a grouped bar chart.                                | `number` | No      |             |
+| `barSize`       | Size of each bar in pixels.                                                 | `number` | No      |             |
+| `sx`            | The system prop that allows defining system overrides as well as additional CSS styles. | `SxProps<Theme>` | No |       |
+| `style`         | Inline styles applied to the root element.                                  | `CSSProperties` | No |            |
+| `classes`       | Override or extend the styles applied to the component. See CSS classes below. | `LineBarComposedChartClasses` | No | |
+
+Legend rendering is controlled by `legendType` and appears only when there are 2 or more series.
+
+## Bar Series Configuration
+
+### `LineBarComposedChartBar`
+
+Configuration for each bar series.
+
+| Property | Description                                                                 | Type     | Default |
+|----------|-----------------------------------------------------------------------------|----------|---------|
+| `dataKey`| The key to access data from the data array                                  | `string` |         |
+| `stackId`| Optional identifier for stacking bars together. Bars with the same `stackId` will be stacked. | `string` |         |
+| `fill`   | Fill color for the bar                                                      | `string` |         |
+| `stroke` | Stroke color for the bar                                                    | `string` |         |
+| `yAxisId`| Which Y-axis this bar should use (e.g., `'left'`, `'right'`, `'right2'`, `'right3'`). | `string` | `'left'` |
+| `unit`   | Unit label for this specific bar (overrides axis unit in tooltip)           | `string` |         |
+| `unitPrefix` | Prefix to display before the unit (e.g., '$' for currency)             | `string` |         |
+| `unitSuffix` | Suffix to display after the unit                                       | `string` |         |
+
+### `LineBarComposedChartLine`
+
+Configuration for each line series.
+
+| Property | Description                                                                 | Type     | Default |
+|----------|-----------------------------------------------------------------------------|----------|---------|
+| `dataKey`| The key to access data from the data array                                  | `string` |         |
+| `stroke` | Line color                                                                   | `string` |         |
+| `dataLabel` | Optional label for the line                                                 | `string` |         |
+| `dot`    | Whether to show dots on the line (default: true)                            | `boolean`| `true`  |
+| `yAxisId`| Which Y-axis this line should use (e.g., `'left'`, `'right'`, `'right2'`, `'right3'`). | `string` | `'right'` |
+| `unit`   | Unit label for this specific line (overrides axis unit in tooltip)          | `string` |         |
+| `unitPrefix` | Prefix to display before the unit (e.g., '$' for currency)             | `string` |         |
+| `unitSuffix` | Suffix to display after the unit                                       | `string` |         |
+
+## X/Y Reference Line Configuration
+
+Configuration for each reference line in the `xReferenceLines` and `yReferenceLines` arrays.
+
+| Property | Description                                                                 | Type               | Default  |
+|----------|-----------------------------------------------------------------------------|--------------------|----------|
+| `value`  | Reference line position value. Use category names for X, numeric values for Y. | `string \| number` |          |
+| `label`  | Custom label text for the reference line                                   | `string`           |          |
+| `style`  | Style of the label (`'text'` or `'chip'`)                                  | `string`           | `'text'` |
+
+## Threshold Configuration
+
+Configuration for each threshold in the `thresholds` array.
+
+| Property  | Description                                                                 | Type                 | Default |
+|-----------|-----------------------------------------------------------------------------|----------------------|---------|
+| `ifAbove` | Apply this threshold color when the bar value is at or above this value     | `number \| string` |         |
+| `color`   | Color to apply to the portion of the bar in this threshold range. Defaults to `dataVisUnderlay.danger` when omitted. | `string` | `dataVisUnderlay.danger` |
+
+## Chart Underlay
+
+The element passed to the `underlay` prop. It renders horizontal or vertical threshold bands behind the chart.
+
+| Prop Name     | Description                                           | Type                           | Required | Default           |
+|---------------|-------------------------------------------------------|--------------------------------|----------|-------------------|
+| `orientation` | The direction of the threshold bands.                | `'horizontal'` \| `'vertical'` | Yes      |                   |
+| `thresholds`  | Optional threshold zones. Each entry defines a boundary and may specify a color and icon. | `Array<{ value: number \| string; color?: string; icon?: JSX.Element; iconColor?: string }>` | No | `[]` |
+
+## Style Overrides
+
+You can override the default styles used by Brightlayer UI by:
+
+- using the `sx` prop
+- passing a `classes` prop with keys from the Name column below
+- using the Global CSS Class in your main stylesheet
+
+For more details on styling options check out our [Styling Guide](https://github.com/etn-ccis/blui-react/blob/master/docs/src/shared/markdown/StyleOverridesGuide.md).
+
+| Name           | Global CSS Class | Description                                              |
+| :------------- | :--------------- | :------------------------------------------------------- |
+| `root`           | .BluiLineBarComposedChart-root | Styles applied to the root element. |
+| `chartContainer` | .BluiLineBarComposedChart-chartContainer | Styles applied to the chart container element. |
+| `legend`         | .BluiLineBarComposedChart-legend | Styles applied to the legend container (when legend is rendered). |
+| `legendItem`     | .BluiLineBarComposedChart-legendItem | Styles applied to each legend item (when legend is rendered). |
+| `legendLabel`    | .BluiLineBarComposedChart-legendLabel | Styles applied to each legend label (when legend is rendered). |
+| `smallAxis`      | .smallAxis       | Styles applied to the chart container when size='small'.  |
+| `mediumAxis`     | .mediumAxis      | Styles applied to the chart container when size='medium'. |
+| `largeAxis`      | .largeAxis       | Styles applied to the chart container when size='large'.  |
+

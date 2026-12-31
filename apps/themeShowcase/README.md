@@ -20,6 +20,17 @@ It includes:
 
 ## To run the project
 
+From the monorepo root, install dependencies and start the theme showcase:
+
+```sh
+pnpm install
+pnpm --dir apps/themeShowcase start
+```
+
+The app requires an ES2020-compatible browser. The root command `pnpm start:ThemeShowcase` also builds the theme before starting the app.
+
+For the standalone repository:
+
 Clone the repository:
 
 ```

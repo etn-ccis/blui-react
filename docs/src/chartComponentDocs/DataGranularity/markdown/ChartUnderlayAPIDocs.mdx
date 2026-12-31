@@ -1,0 +1,17 @@
+## Chart Underlay
+
+The element passed to the `underlay` prop. It renders horizontal or vertical threshold bands behind the chart.
+
+| Prop Name     | Description                                          | Type                           | Required | Default           |
+|---------------|-----------------------------------------------------|--------------------------------|----------|-------------------|
+| `orientation` | The direction of the threshold bands.               | `'horizontal'` \| `'vertical'` | Yes      |                   |
+| `thresholds`  | The threshold zones. Entries are sorted by `value`; each entry colors and optionally adds an icon to the zone from its value down to the previous threshold. | `Array<{ value: number \| string; color?: string; icon?: JSX.Element; iconColor?: string }>` | No | `[]` |
+
+Each threshold entry supports the following properties:
+
+| Property    | Description                                     | Type              | Required | Default      |
+|-------------|-------------------------------------------------|-------------------|----------|--------------|
+| `value`     | The boundary value for the threshold zone.      | `number \| string` | Yes      |              |
+| `color`     | The fill color for the threshold zone.          | `string`          | No       |              |
+| `icon`      | The icon displayed in the top-left of the zone. | `JSX.Element`     | No       | check-circle |
+| `iconColor` | The color applied to the zone icon.             | `string`          | No       |              |
