@@ -154,7 +154,7 @@ export const SearchBar = (): JSX.Element => {
                             value={query}
                             placeholder={'Search'}
                             onChange={(evt): void => setQuery(evt.target.value)}
-                            InputProps={{ disableUnderline: true }}
+                            slotProps={{ input: { disableUnderline: true } }}
                             autoFocus
                             id={'#search-field'}
                             data-cy={'search-field'}

@@ -70,7 +70,7 @@ export const Drawer = (props: DrawerProps): JSX.Element => {
         <MuiDrawer
             open={open}
             onClose={drawerToggler}
-            PaperProps={{ sx: { maxWidth: '85%', width: 350 } }}
+            slotProps={{ paper: { sx: { maxWidth: '85%', width: 350 } } }}
             anchor={R2L ? 'left' : 'right'}
         >
             <FlexVert>

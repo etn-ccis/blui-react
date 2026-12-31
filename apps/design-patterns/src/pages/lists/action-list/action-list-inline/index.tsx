@@ -276,9 +276,11 @@ export const ActionListInline = (): JSX.Element => {
                                                     anchorEl={menuPosition}
                                                     onClose={onMenuClose}
                                                     open={Boolean(menuPosition)}
-                                                    PaperProps={{
-                                                        style: {
-                                                            minWidth: theme.spacing(19),
+                                                    slotProps={{
+                                                        paper: {
+                                                            style: {
+                                                                minWidth: theme.spacing(19),
+                                                            },
                                                         },
                                                     }}
                                                     elevation={6}

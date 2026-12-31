@@ -87,8 +87,10 @@ export const ListFormValidation = (): JSX.Element => {
                                     data-cy={'ip-address'}
                                     defaultValue={'10.0.0.1'}
                                     variant={'filled'}
-                                    inputProps={{
-                                        style: SkinnyInputStyle,
+                                    slotProps={{
+                                        htmlInput: {
+                                            style: SkinnyInputStyle,
+                                        },
                                     }}
                                 />
                             }
